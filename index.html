@@ -1073,40 +1073,77 @@ function cerrarModalInformeAnual() {
     modalInformeAnual.style.display = "none";
 }
 
-function exportarCSV(){
-    let csv="Fecha;Concepto;Ingreso;Gasto;Comentario\n";
-    leerDatos().then(datos=>{
-        datos.forEach(m=>{
-            if (m.tipo === 'saldo_inicial') return; // Excluir de CSV
-            csv+=`${m.fecha};${m.concepto || ''};${m.tipo=="ingreso"?m.cantidad:""};${m.tipo=="gasto"?m.cantidad:""};${m.comentario || ''}\n`;
+
+function exportarCSV() {
+    let csv = "Fecha;Concepto;Ingreso;Gasto;Comentario;Tipo;Mes;Anio\n";
+    leerDatos().then(datos => {
+        datos.forEach(m => {
+            if (m.tipo === 'saldo_inicial') {
+                csv += `${m.fecha};Saldo Inicial;${m.cantidad};;Saldo inicial mes;saldo_inicial;${m.mes};${m.anio}\n`;
+            } else {
+                csv += `${m.fecha};${m.concepto || ''};${m.tipo == "ingreso" ? m.cantidad : ""};${m.tipo == "gasto" ? m.cantidad : ""};${m.comentario || ''};${m.tipo};;\n`;
+            }
         });
-        descargar(csv,"finanzas.csv","text/csv");
+        descargar(csv, "finanzas.csv", "text/csv");
     });
 }
 
 function importarCSV(input) {
-
-    // Añadir al inicio de importarCSV()
-if (isGuestMode) { alert("Modo lectura: No tienes permisos para importar archivos."); return; }
+    if (isGuestMode) { 
+        alert("Modo lectura: No tienes permisos para importar archivos."); 
+        return; 
+    }
 
     if (!input.files.length) return;
     const r = new FileReader();
     r.onload = async e => {
         const lineas = e.target.result.split("\n").slice(1);
         const nuevasFilas = [];
+        
         lineas.forEach(l => {
-            if(!l.trim()) return;
-            const [f,c,i,g,co] = l.split(";");
-            nuevasFilas.push({
-                id: Date.now() + Math.random(),
-                fecha: f,
-                concepto: c,
-                tipo: i ? "ingreso" : "gasto",
-                cantidad: +(i || g),
-                comentario: co ? co.trim() : ""
-            });
+            if (!l.trim()) return;
+            const partes = l.split(";");
+            const f = partes[0];
+            const c = partes[1];
+            const i = partes[2];
+            const g = partes[3];
+            const co = partes[4];
+            const tipoCol = partes[5];
+            const mesCol = partes[6];
+            const anioCol = partes[7];
+
+            if (tipoCol === 'saldo_inicial' || (c === 'Saldo Inicial' && mesCol !== undefined && mesCol !== '')) {
+                let mesVal = (mesCol !== undefined && mesCol !== '' && !isNaN(mesCol)) ? parseInt(mesCol) : (f ? new Date(f).getMonth() : 0);
+                let anioVal = (anioCol !== undefined && anioCol !== '' && !isNaN(anioCol)) ? parseInt(anioCol) : (f ? new Date(f).getFullYear() : anioSel.value);
+                let cantidadVal = +(i || g || 0);
+
+                nuevasFilas.push({
+                    id: Date.now() + Math.random(),
+                    tipo: 'saldo_inicial',
+                    mes: mesVal,
+                    anio: anioVal,
+                    cantidad: Math.abs(parseFloat(cantidadVal)),
+                    fecha: f || `${anioVal}-${String(mesVal + 1).padStart(2, '0')}-01`
+                });
+            } else {
+                nuevasFilas.push({
+                    id: Date.now() + Math.random(),
+                    fecha: f,
+                    concepto: c,
+                    tipo: i ? "ingreso" : "gasto",
+                    cantidad: Math.abs(parseFloat(i || g || 0)),
+                    comentario: co ? co.trim() : ""
+                });
+            }
         });
-        try { guardar(nuevasFilas); } catch(err) { alert("No se pudo importar"); }
+
+        try { 
+            guardar(nuevasFilas); 
+            alert("Datos y saldo inicial importados correctamente.");
+            cargar();
+        } catch (err) { 
+            alert("No se pudo importar el archivo."); 
+        }
     };
     r.readAsText(input.files[0]);
 }
