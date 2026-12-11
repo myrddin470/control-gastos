@@ -11,7 +11,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght=400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
@@ -144,17 +144,17 @@ h1 .copyright {
 
 .controls select#anio {
     padding: 8px 28px 8px 12px;
-    font-size: 16px;              
-    font-weight: 600;             
+    font-size: 16px;
+    font-weight: 600;
     border-radius: 8px;
-    border: 1px solid transparent; 
-    background: var(--bg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19.5 8.25l-7.5-7.5-7.5-7.5'/%3E%3C/svg%3E") no-repeat;
+    border: 1px solid transparent;
+    background: var(--bg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19.5 8.25l-7.5 7.5-7.5-7.5'/%3E%3C/svg%3E") no-repeat;
     background-position: right 8px center;
-    background-size: 12px;        
-    color: var(--primary);        
+    background-size: 12px;
+    color: var(--primary);
     cursor: pointer;
     outline: none;
-    -webkit-appearance: none;     
+    -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none;
 }
@@ -228,6 +228,7 @@ h1 .copyright {
     width: 100%;
 }
 .form button:hover { background: var(--primary-hover); }
+.form button:disabled { opacity: .6; cursor: wait; }
 
 /* Tabla y celdas de acción */
 .table-container {
@@ -269,7 +270,7 @@ th:nth-child(3), th:nth-child(4) { text-align: right; }
     border-radius: 6px;
     font-weight: 500;
     border: 1px solid var(--border);
-    cursor: pointer; 
+    cursor: pointer;
     white-space: nowrap;
     transition: all 0.2s ease;
 }
@@ -343,11 +344,11 @@ input[type="file"] { display: none; }
 .login-card button { width: 100%; padding: 12px; border: none; border-radius: 8px; background: var(--primary); color: white; font-weight: 600; cursor: pointer; }
 
 /* Modales */
-#modalEditar, #modalComentario {
+#modalEditar, #modalComentario, #modalInformeAnual {
     display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
     backdrop-filter: blur(4px); z-index: 2000; align-items: center; justify-content: center; padding: 20px;
 }
-.modal-card { background: white; width: 100%; max-width: 420px; padding: 32px; border-radius: 16px; text-align: center; box-sizing: border-box; }
+.modal-card { background: white; width: 100%; max-width: 420px; padding: 32px; border-radius: 16px; text-align: center; box-sizing: border-box; max-height: 100%; overflow-y: auto; }
 .modal-form-group {
     text-align: left;
     margin-bottom: 14px;
@@ -367,28 +368,17 @@ input[type="file"] { display: none; }
     box-sizing: border-box;
 }
 
-
-#modalEditar, #modalComentario {
-    display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
-    backdrop-filter: blur(4px); z-index: 2000; align-items: center; justify-content: center; padding: 20px;
-}
-
-#modalEditar, #modalComentario, #modalInformeAnual {
-    display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
-    backdrop-filter: blur(4px); z-index: 2000; align-items: center; justify-content: center; padding: 20px;
-}
-
 /* =========================================================
    === RESPONSIVE DESIGN TOTAL (TABLETS Y MÓVILES) ===
    ========================================================= */
 
 @media screen and (max-width: 1024px) {
     .app { padding: 24px 16px; }
-    .summary { 
-        grid-template-columns: repeat(2, 1fr); 
+    .summary {
+        grid-template-columns: repeat(2, 1fr);
     }
-    .form { 
-        grid-template-columns: repeat(3, 1fr); 
+    .form {
+        grid-template-columns: repeat(3, 1fr);
         gap: 12px;
     }
     #concepto { grid-column: span 1; }
@@ -397,10 +387,10 @@ input[type="file"] { display: none; }
 }
 
 @media screen and (max-width: 768px) {
-    .header-app { 
-        flex-direction: column; 
-        align-items: flex-start; 
-        gap: 16px; 
+    .header-app {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
     }
     .controls-wrapper {
         width: 100%;
@@ -411,14 +401,14 @@ input[type="file"] { display: none; }
         flex: 1;
         justify-content: center;
     }
-    .summary { 
-        grid-template-columns: 1fr; 
-        gap: 12px; 
+    .summary {
+        grid-template-columns: 1fr;
+        gap: 12px;
     }
     .card { padding: 16px; }
     .card p { font-size: 24px; }
-    .form { 
-        grid-template-columns: 1fr; 
+    .form {
+        grid-template-columns: 1fr;
         gap: 12px;
     }
     #concepto, #comentario { grid-column: span 1; }
@@ -428,22 +418,22 @@ input[type="file"] { display: none; }
         -webkit-overflow-scrolling: touch;
     }
     table {
-        min-width: 650px; 
+        min-width: 650px;
     }
     th, td { padding: 12px 16px; }
-    .footer { 
-        flex-direction: column; 
-        gap: 16px; 
-        align-items: stretch; 
+    .footer {
+        flex-direction: column;
+        gap: 16px;
+        align-items: stretch;
     }
-    .actions { 
+    .actions {
         display: grid;
-        grid-template-columns: repeat(2, 1fr); 
+        grid-template-columns: repeat(2, 1fr);
         gap: 10px;
         width: 100%;
     }
-    .btn { 
-        width: 100%; 
+    .btn {
+        width: 100%;
         padding: 12px 10px;
         font-size: 13px;
     }
@@ -464,7 +454,6 @@ input[type="file"] { display: none; }
     <input id="loginPassword" type="password" placeholder="Contraseña">
     <button id="btnLogin" type="button">Iniciar sesión</button>
 
-    <!-- Nuevo botón de Invitado -->
     <button id="btnGuest" type="button" style="margin-top: 10px; background: var(--text-muted);">
       Entrar como Invitado (Solo lectura)
     </button>
@@ -527,7 +516,7 @@ input[type="file"] { display: none; }
                 <input type="number" id="cantidad" step="0.01" min="0" placeholder="Importe">
                 <input type="text" id="concepto" placeholder="Concepto">
                 <input type="text" id="comentario" placeholder="Comentario (opcional)">
-                <button onclick="agregar()">Añadir registro</button>
+                <button id="btnAgregar" onclick="agregar()">Añadir registro</button>
             </div>
         </div>
 
@@ -565,7 +554,7 @@ input[type="file"] { display: none; }
   <div class="modal-card">
     <h2 style="margin-top: 0; margin-bottom: 24px;">Editar registro</h2>
     <input type="hidden" id="editId">
-    
+
     <div class="modal-form-group">
         <label>Fecha</label>
         <input type="date" id="editFecha">
@@ -612,12 +601,12 @@ input[type="file"] { display: none; }
 <div id="modalInformeAnual">
   <div class="modal-card">
     <h2 style="margin-top: 0; margin-bottom: 24px;">Seleccionar Periodo de Informe</h2>
-    
+
     <div class="modal-form-group">
         <label for="mesInicial">Mes Inicial</label>
         <select id="mesInicial"></select>
     </div>
-    
+
     <div class="modal-form-group">
         <label for="mesFinal">Mes Final</label>
         <select id="mesFinal"></select>
@@ -651,12 +640,16 @@ const db = firebase.database();
 const auth = firebase.auth();
 
 // === CONFIGURACIÓN DE USUARIO Y MODO INVITADO ===
-// Reemplaza "PEGA_AQUI_TU_UID_PRINCIPAL" por el UID real de tu cuenta principal de Firebase
-const MAIN_USER_UID = "lk8nVytz58R4D6St4IL4cWKbg233"; 
+const MAIN_USER_UID = "lk8nVytz58R4D6St4IL4cWKbg233";
 
 let currentUserUid = "";
 let targetUid = "";
 let isGuestMode = false;
+
+// Datos en memoria: UNA sola fuente de verdad, actualizada por el listener de Firebase
+let datosCache = [];
+let datosCargados = false;
+let refActual = null;
 
 const loginDiv = document.getElementById('loginDiv');
 const loginEmail = document.getElementById('loginEmail');
@@ -666,7 +659,115 @@ const btnGuest = document.getElementById('btnGuest');
 const loginError = document.getElementById('loginError');
 const appDiv = document.querySelector('.app');
 
-// Inicio de sesión normal
+/* =========================================================
+   UTILIDADES
+   ========================================================= */
+function esc(s) {
+    return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, c => (
+        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+    ));
+}
+
+// ID único en formato texto (nunca colisiona ni pierde precisión)
+function nuevoId() {
+    return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6);
+}
+
+// Firebase puede devolver un array, un objeto con claves numéricas o null
+function normalizarLista(raw) {
+    let arr;
+    if (!raw) arr = [];
+    else if (Array.isArray(raw)) arr = raw;
+    else if (typeof raw === 'object') arr = Object.values(raw);
+    else arr = [];
+    return arr.filter(m => m && typeof m === 'object').map(m => {
+        const c = Number(m.cantidad);
+        return { ...m, cantidad: isNaN(c) ? 0 : c };
+    });
+}
+
+// Repara ids ausentes o duplicados. Devuelve true si cambió algo.
+function repararIds(lista) {
+    const vistos = new Set();
+    let cambiado = false;
+    lista.forEach(m => {
+        if (!m) return;
+        if (m.id === undefined || m.id === null || m.id === '' || vistos.has(String(m.id))) {
+            m.id = nuevoId();
+            cambiado = true;
+        }
+        vistos.add(String(m.id));
+    });
+    return cambiado;
+}
+
+// Fecha ISO "YYYY-MM-DD" -> {y, m(0-11), d} sin pasar por Date (evita desfases de zona horaria)
+function parseFecha(f) {
+    const p = String(f || '').split('-');
+    return { y: parseInt(p[0], 10), m: parseInt(p[1], 10) - 1, d: parseInt(p[2], 10) };
+}
+
+function fechaValida(f) {
+    return /^\d{4}-\d{2}-\d{2}/.test(String(f || ''));
+}
+
+function esMovimiento(m) {
+    return m && m.tipo !== 'saldo_inicial' && fechaValida(m.fecha) && (m.tipo === 'ingreso' || m.tipo === 'gasto');
+}
+
+function esDelMes(m, mes, anio) {
+    if (!esMovimiento(m)) return false;
+    const f = parseFecha(m.fecha);
+    return f.m === Number(mes) && f.y === Number(anio);
+}
+
+function ordenarMovimientos(a, b) {
+    if (a.fecha < b.fecha) return -1;
+    if (a.fecha > b.fecha) return 1;
+    return String(a.id).localeCompare(String(b.id));
+}
+
+function formatearFechaISOaDMY(f) {
+    if (!f) return "";
+    const [y, m, d] = String(f).split("-");
+    return `${d}/${m}/${y}`;
+}
+
+function formatearNumero(num) {
+    if (num === null || num === undefined || isNaN(num)) return "0,00";
+    let numeroFFixed = Number(num).toFixed(2);
+    let partes = numeroFFixed.split('.');
+    partes[0] = partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return partes.join(',');
+}
+
+// Convierte "1.234,56" / "1234.56" / "1234,56" en número
+function parseNumero(s) {
+    s = String(s === undefined || s === null ? '' : s).trim().replace(/\s/g, '').replace(/€/g, '');
+    if (!s) return NaN;
+    const tienePunto = s.indexOf('.') !== -1;
+    const tieneComa = s.indexOf(',') !== -1;
+    if (tienePunto && tieneComa) {
+        if (s.lastIndexOf(',') > s.lastIndexOf('.')) s = s.replace(/\./g, '').replace(',', '.');
+        else s = s.replace(/,/g, '');
+    } else if (tieneComa) {
+        s = s.replace(',', '.');
+    }
+    return parseFloat(s);
+}
+
+function descargar(c, n, t) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([c], { type: t }));
+    a.download = n;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+
+/* =========================================================
+   AUTENTICACIÓN
+   ========================================================= */
 btnLogin.onclick = async () => {
   let email = loginEmail.value.trim();
   const password = loginPassword.value.trim();
@@ -683,8 +784,8 @@ btnLogin.onclick = async () => {
     loginError.textContent = 'Error: ' + error.code;
   }
 };
+loginPassword.addEventListener('keydown', e => { if (e.key === 'Enter') btnLogin.click(); });
 
-// Inicio de sesión como Invitado (Anónimo)
 btnGuest.onclick = async () => {
   try {
     await auth.signInAnonymously();
@@ -695,13 +796,15 @@ btnGuest.onclick = async () => {
   }
 };
 
-// Control de estado de autenticación
 auth.onAuthStateChanged(user => {
+  // Desconectar listener anterior (evita listeners duplicados)
+  if (refActual) { refActual.off(); refActual = null; }
+  datosCache = [];
+  datosCargados = false;
+
   if (user) {
     currentUserUid = user.uid;
     isGuestMode = user.isAnonymous;
-
-    // Si es invitado, lee los datos de la cuenta principal; si no, los de su propia cuenta
     targetUid = isGuestMode ? MAIN_USER_UID : user.uid;
 
     loginDiv.style.display = 'none';
@@ -709,11 +812,29 @@ auth.onAuthStateChanged(user => {
 
     aplicarModoLectura();
 
-    // Cargar datos en tiempo real de la ruta targetUid
-    db.ref('usuarios/' + targetUid + '/finanzas').on('value', snapshot => {
-        const datos = snapshot.val() || [];
-        localStorage.setItem("backup_finanzas", JSON.stringify(datos));
+    refActual = db.ref('usuarios/' + targetUid + '/finanzas');
+    refActual.on('value', snapshot => {
+        datosCache = normalizarLista(snapshot.val());
+        datosCargados = true;
+
+        // Copia de seguridad local (solo si hay datos)
+        if (datosCache.length) {
+            try { localStorage.setItem("backup_finanzas", JSON.stringify(datosCache)); } catch (e) {}
+        }
+
+        // Migración: reparar ids duplicados/ausentes (solo el dueño)
+        if (!isGuestMode) {
+            const copia = datosCache.map(m => ({ ...m }));
+            if (repararIds(copia)) {
+                modificar(lista => { repararIds(lista); return lista; }, true);
+            }
+        }
+
+        ensureYear(Number(anioSel.value));
+        datosCache.forEach(m => { if (m && fechaValida(m.fecha)) ensureYear(parseFecha(m.fecha).y); });
         cargar();
+    }, err => {
+        alert("No se pudieron leer los datos: " + err.message);
     });
   } else {
     currentUserUid = "";
@@ -724,85 +845,38 @@ auth.onAuthStateChanged(user => {
   }
 });
 
-
-
 function cerrarSesion() { auth.signOut(); }
 
-const { jsPDF } = window.jspdf;
-const meses=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
-const mesSel=document.getElementById('mes'), anioSel=document.getElementById('anio');
-const hoy=new Date();
-
-if(mesSel.options.length === 0) {
-    meses.forEach((m,i)=>mesSel.add(new Option(m,i)));
-    for(let y=hoy.getFullYear()-5;y<=hoy.getFullYear()+5;y++)anioSel.add(new Option(y,y));
-}
-
-mesSel.value=hoy.getMonth();
-anioSel.value=hoy.getFullYear();
-actualizarFechaFormulario();
-
-function actualizarFechaFormulario() {
-    const hoyActual = new Date();
-    if (parseInt(mesSel.value) === hoyActual.getMonth() && parseInt(anioSel.value) === hoyActual.getFullYear()) {
-        document.getElementById('fecha').valueAsDate = hoyActual;
-    } else {
-        const mesFormateado = String(parseInt(mesSel.value) + 1).padStart(2, '0');
-        document.getElementById('fecha').value = `${anioSel.value}-${mesFormateado}-01`;
+/* =========================================================
+   GUARDADO SEGURO (transacción: nunca pisa cambios de otros dispositivos)
+   fn(lista) recibe una copia de la lista actual del servidor y debe
+   devolverla modificada (o false para cancelar).
+   ========================================================= */
+async function modificar(fn, silencioso) {
+    if (!currentUserUid || isGuestMode) {
+        if (!silencioso) alert("Modo lectura: no tienes permisos para modificar datos.");
+        return false;
+    }
+    if (!datosCargados) {
+        if (!silencioso) alert("Los datos aún se están cargando. Inténtalo de nuevo en un momento.");
+        return false;
+    }
+    try {
+        const resultado = await db.ref('usuarios/' + currentUserUid + '/finanzas').transaction(current => {
+            // Si Firebase aún no tiene valor local, partimos de la caché (se verifica contra el servidor y reintenta)
+            const base = (current === null || current === undefined)
+                ? datosCache.map(m => ({ ...m }))
+                : normalizarLista(current);
+            const res = fn(base);
+            if (res === false) return; // abortar sin cambios
+            return res;
+        });
+        return resultado.committed;
+    } catch (e) {
+        alert("Error al guardar: " + e.message);
+        return false;
     }
 }
-
-function navegarMes(direccion) {
-    let mesActual = parseInt(mesSel.value);
-    let anioActual = parseInt(anioSel.value);
-    mesActual += direccion;
-
-    if (mesActual > 11) { mesActual = 0; anioActual += 1; }
-    else if (mesActual < 0) { mesActual = 11; anioActual -= 1; }
-
-    let anioExiste = Array.from(anioSel.options).some(opt => parseInt(opt.value) === anioActual);
-    if (anioExiste) {
-        mesSel.value = mesActual;
-        anioSel.value = anioActual;
-        actualizarFechaFormulario();
-        cargar();
-    }
-}
-
-function volverAHoy() {
-    const d = new Date();
-    mesSel.value = d.getMonth();
-    anioSel.value = d.getFullYear();
-    actualizarFechaFormulario();
-    cargar();
-}
-
-async function leerDatos(){
-    if(!targetUid) return [];
-    try{
-        const snapshot = await db.ref('usuarios/' + targetUid + '/finanzas').once('value');
-        return snapshot.val() || [];
-    }catch(e){
-        return JSON.parse(localStorage.getItem("backup_finanzas")) || [];
-    }
-}
-
-function guardar(d){
-    // Bloquear guardado en Firebase si es invitado
-    if(!currentUserUid || isGuestMode) return;
-    db.ref('usuarios/' + currentUserUid + '/finanzas').set(d);
-}
-
-
-
-
-
-
-
-
-
-
-
 
 function aplicarModoLectura() {
     const formPanel = document.querySelector('.form-panel');
@@ -820,170 +894,184 @@ function aplicarModoLectura() {
     }
 }
 
+/* =========================================================
+   SELECTORES DE MES / AÑO
+   ========================================================= */
+const meses = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+const mesSel = document.getElementById('mes'), anioSel = document.getElementById('anio');
+const hoy = new Date();
 
-async function agregar(){
-    // Añadir al inicio de agregar()
-if (isGuestMode) { alert("Modo lectura: No tienes permisos para añadir registros."); return; }
+meses.forEach((m, i) => mesSel.add(new Option(m, i)));
+for (let y = hoy.getFullYear() - 5; y <= hoy.getFullYear() + 5; y++) anioSel.add(new Option(y, y));
+
+// Añade un año al selector si no existe (mantiene orden)
+function ensureYear(y) {
+    if (!y || isNaN(y)) return;
+    const existe = Array.from(anioSel.options).some(o => parseInt(o.value) === y);
+    if (existe) return;
+    const actual = anioSel.value;
+    const años = Array.from(anioSel.options).map(o => parseInt(o.value));
+    años.push(y);
+    años.sort((a, b) => a - b);
+    anioSel.innerHTML = '';
+    años.forEach(a => anioSel.add(new Option(a, a)));
+    anioSel.value = actual;
+}
+
+mesSel.value = hoy.getMonth();
+anioSel.value = hoy.getFullYear();
+actualizarFechaFormulario();
+
+function actualizarFechaFormulario() {
+    const hoyActual = new Date();
+    if (parseInt(mesSel.value) === hoyActual.getMonth() && parseInt(anioSel.value) === hoyActual.getFullYear()) {
+        const y = hoyActual.getFullYear();
+        const m = String(hoyActual.getMonth() + 1).padStart(2, '0');
+        const d = String(hoyActual.getDate()).padStart(2, '0');
+        document.getElementById('fecha').value = `${y}-${m}-${d}`;
+    } else {
+        const mesFormateado = String(parseInt(mesSel.value) + 1).padStart(2, '0');
+        document.getElementById('fecha').value = `${anioSel.value}-${mesFormateado}-01`;
+    }
+}
+
+function navegarMes(direccion) {
+    let mesActual = parseInt(mesSel.value) + direccion;
+    let anioActual = parseInt(anioSel.value);
+
+    if (mesActual > 11) { mesActual = 0; anioActual += 1; }
+    else if (mesActual < 0) { mesActual = 11; anioActual -= 1; }
+
+    ensureYear(anioActual);
+    mesSel.value = mesActual;
+    anioSel.value = anioActual;
+    actualizarFechaFormulario();
+    cargar();
+}
+
+function volverAHoy() {
+    const d = new Date();
+    ensureYear(d.getFullYear());
+    mesSel.value = d.getMonth();
+    anioSel.value = d.getFullYear();
+    actualizarFechaFormulario();
+    cargar();
+}
+
+/* =========================================================
+   LECTURA (siempre desde la caché del listener)
+   ========================================================= */
+function leerDatos() {
+    return datosCache;
+}
+
+function buscarPorId(id) {
+    return datosCache.find(m => String(m.id) === String(id));
+}
+
+/* =========================================================
+   ALTA / BAJA / EDICIÓN
+   ========================================================= */
+async function agregar() {
+    if (isGuestMode) { alert("Modo lectura: No tienes permisos para añadir registros."); return; }
+
     const cantidadInput = document.getElementById('cantidad');
     const conceptoInput = document.getElementById('concepto');
     const comentarioInput = document.getElementById('comentario');
     const fechaInput = document.getElementById('fecha');
     const tipoInput = document.getElementById('tipo');
 
-    if(!cantidadInput.value || !conceptoInput.value) {
+    const cantidad = parseNumero(cantidadInput.value);
+    if (isNaN(cantidad) || !conceptoInput.value.trim()) {
         alert("Por favor, rellena el importe y concepto.");
         return;
     }
-
-    const d = await leerDatos();
-    d.push({
-        id: Date.now(),
-        fecha: fechaInput.value,
-        tipo: tipoInput.value,
-        concepto: conceptoInput.value,
-        comentario: comentarioInput.value.trim(),
-        cantidad: Math.abs(parseFloat(cantidadInput.value))
-    });
-    guardar(d);
-
-    cantidadInput.value = '';
-    conceptoInput.value = '';
-    comentarioInput.value = '';
-    actualizarFechaFormulario();
-}
-
-async function eliminar(id){
-
-    // Añadir al inicio de eliminar()
-if (isGuestMode) { alert("Modo lectura: No tienes permisos para eliminar registros."); return; }
-
-    if(!confirm("¿Eliminar este movimiento?")) return;
-    const d = await leerDatos();
-    guardar(d.filter(m => m.id !== id));
-}
-
-
-
-    async function cargar(){
-    const listaCompleta = await leerDatos();
-    let i=0, g=0;
-    const tablaBody = document.getElementById('tabla');
-    tablaBody.innerHTML="";
-
-    // Buscar y mostrar el saldo inicial del mes/año seleccionado
-    const saldoInicialRecord = listaCompleta.find(m => m.tipo === 'saldo_inicial' && m.mes == mesSel.value && m.anio == anioSel.value);
-    if (saldoInicialRecord) {
-        document.getElementById('displaySaldoInicial').textContent = formatearNumero(saldoInicialRecord.cantidad) + " €";
-    } else {
-        document.getElementById('displaySaldoInicial').textContent = "-";
+    if (!fechaValida(fechaInput.value)) {
+        alert("Por favor, indica una fecha válida.");
+        return;
     }
 
-    const lista = listaCompleta
-        .filter(m => {
-            // Excluir saldo_inicial de la tabla normal
-            if(!m || !m.fecha || m.tipo === 'saldo_inicial') return false; 
-            const f = new Date(m.fecha);
-            return f.getMonth() == mesSel.value && f.getFullYear() == anioSel.value;
-        })
-        .sort((a, b) => new Date(a.fecha) - new Date(b.fecha));
+    const nuevo = {
+        id: nuevoId(),
+        fecha: fechaInput.value,
+        tipo: tipoInput.value,
+        concepto: conceptoInput.value.trim(),
+        comentario: comentarioInput.value.trim(),
+        cantidad: Math.abs(cantidad)
+    };
 
-    lista.forEach((m) => {
-        const tr = document.createElement("tr");
+    const btn = document.getElementById('btnAgregar');
+    btn.disabled = true;
+    const ok = await modificar(lista => { lista.push(nuevo); return lista; });
+    btn.disabled = false;
 
-        // Si es invitado (isGuestMode), la celda de acciones se queda vacía; si no, muestra los botones de editar y borrar
-        const accionesHTML = isGuestMode ? '' : `
-            <button class="btn-action edit" onclick="abrirModalEditar(${m.id})" title="Editar registro">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
-                </svg>
-            </button>
-            <button class="btn-action delete" onclick="eliminar(${m.id})" title="Eliminar registro">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
-                </svg>
-            </button>
-        `;
+    if (ok) {
+        cantidadInput.value = '';
+        conceptoInput.value = '';
+        comentarioInput.value = '';
+        actualizarFechaFormulario();
+    }
+}
 
-        tr.innerHTML = `
-        <td>${formatearFechaISOaDMY(m.fecha)}</td>
-        <td>
-            <div class="concepto-container">
-                <span>${m.concepto || ''}</span>
-                ${m.comentario ? `<span class="badge-nota" onclick="abrirModalComentario(${m.id})" title="Ver comentario">💬 Nota</span>` : ''}
-            </div>
-        </td>
-        <td class="ingreso">${m.tipo=="ingreso"?formatearNumero(m.cantidad):""}</td>
-        <td class="gasto">${m.tipo=="gasto"?formatearNumero(m.cantidad):""}</td>
-        <td class="actions-cell">${accionesHTML}</td>
-        `;
-        
-        tablaBody.appendChild(tr);
-        m.tipo=="ingreso" ? i += m.cantidad : g += m.cantidad;
+async function eliminar(id) {
+    if (isGuestMode) { alert("Modo lectura: No tienes permisos para eliminar registros."); return; }
+    const reg = buscarPorId(id);
+    if (!reg) { alert("No se encontró el registro."); return; }
+    const resumen = `${formatearFechaISOaDMY(reg.fecha)} - ${reg.concepto || ''} - ${formatearNumero(reg.cantidad)} €`;
+    if (!confirm("¿Eliminar este movimiento?\n\n" + resumen)) return;
+
+    await modificar(lista => {
+        const idx = lista.findIndex(m => String(m.id) === String(id));
+        if (idx === -1) return false;
+        lista.splice(idx, 1); // elimina SOLO ese registro
+        return lista;
     });
-
-    document.getElementById('ingresos').textContent = formatearNumero(i) + " €";
-    document.getElementById('gastos').textContent = formatearNumero(g) + " €";
-    
-    const balance = i - g;
-    const saldoCard = document.getElementById('saldo');
-    saldoCard.textContent = formatearNumero(balance) + " €";
-    saldoCard.style.color = balance >= 0 ? "var(--success)" : "var(--danger)";
-
-
-    
 }
 
 /* === EDICIÓN DE SALDO INICIAL === */
 async function editarSaldoInicial() {
+    if (isGuestMode) { alert("Modo lectura: No tienes permisos para modificar el saldo inicial."); return; }
 
-    // Añadir al inicio de editarSaldoInicial()
-if (isGuestMode) { alert("Modo lectura: No tienes permisos para modificar el saldo inicial."); return; }
-    
-    let actual = document.getElementById('displaySaldoInicial').textContent;
-    let defaultVal = actual !== "-" ? actual.replace(" €","").replace(/\./g,"").replace(",",".") : "";
+    const mes = Number(mesSel.value);
+    const anio = Number(anioSel.value);
+    const actual = datosCache.find(m => m.tipo === 'saldo_inicial' && Number(m.mes) === mes && Number(m.anio) === anio);
+    const defaultVal = actual ? String(actual.cantidad) : "";
+
     let val = prompt("Introduce el saldo en cuenta para el día 1 del mes seleccionado (deja en blanco para borrar):", defaultVal);
-    
-    if (val === null) return; 
-    
-    const d = await leerDatos();
-    const mes = mesSel.value;
-    const anio = anioSel.value;
-    let filtrados = d.filter(m => !(m.tipo === 'saldo_inicial' && m.mes == mes && m.anio == anio));
+    if (val === null) return;
 
-    if (val.trim() === "") {
-        guardar(filtrados);
-        cargar();
-        return;
+    const borrar = val.trim() === "";
+    let numero = NaN;
+    if (!borrar) {
+        numero = parseNumero(val);
+        if (isNaN(numero)) { alert("Por favor, introduce un número válido."); return; }
     }
 
-    val = parseFloat(val.replace(",", "."));
-    if (isNaN(val)) {
-        alert("Por favor, introduce un número válido.");
-        return;
-    }
-    
-    filtrados.push({
-        id: Date.now() + Math.random(),
-        tipo: 'saldo_inicial',
-        mes: mes,
-        anio: anio,
-        cantidad: val,
-        fecha: `${anio}-${String(parseInt(mes)+1).padStart(2,'0')}-01` // Para evitar romper filtros estrictos
+    await modificar(lista => {
+        const resto = lista.filter(m => !(m.tipo === 'saldo_inicial' && Number(m.mes) === mes && Number(m.anio) === anio));
+        if (!borrar) {
+            resto.push({
+                id: nuevoId(),
+                tipo: 'saldo_inicial',
+                mes: mes,
+                anio: anio,
+                cantidad: numero,
+                fecha: `${anio}-${String(mes + 1).padStart(2, '0')}-01`
+            });
+        }
+        return resto;
     });
-    
-    guardar(filtrados);
-    cargar();
 }
 
 /* === MODAL DE EDICIÓN === */
 const modalEditar = document.getElementById("modalEditar");
 
-async function abrirModalEditar(id) {
-    const datos = await leerDatos();
-    const registro = datos.find(m => m.id === id);
-    if (!registro) return;
+function abrirModalEditar(id) {
+    if (isGuestMode) return;
+    const registro = buscarPorId(id);
+    if (!registro) { alert("No se encontró el registro."); return; }
 
-    document.getElementById('editId').value = registro.id;
+    document.getElementById('editId').value = String(registro.id);
     document.getElementById('editFecha').value = registro.fecha || '';
     document.getElementById('editTipo').value = registro.tipo || 'gasto';
     document.getElementById('editCantidad').value = registro.cantidad || 0;
@@ -998,35 +1086,43 @@ function cerrarModalEditar() {
 }
 
 async function guardarEdicion() {
+    if (isGuestMode) { alert("Modo lectura: No tienes permisos para editar registros."); return; }
 
-    // Añadir al inicio de guardarEdicion()
-if (isGuestMode) { alert("Modo lectura: No tienes permisos para editar registros."); return; }
-
-    const id = parseFloat(document.getElementById('editId').value);
+    const id = document.getElementById('editId').value; // texto, sin parseFloat
     const fecha = document.getElementById('editFecha').value;
     const tipo = document.getElementById('editTipo').value;
-    const cantidad = parseFloat(document.getElementById('editCantidad').value);
+    const cantidad = parseNumero(document.getElementById('editCantidad').value);
     const concepto = document.getElementById('editConcepto').value.trim();
     const comentario = document.getElementById('editComentario').value.trim();
 
-    if (!cantidad || !concepto) {
+    if (isNaN(cantidad) || !concepto) {
         alert("Por favor, rellena el importe y concepto.");
         return;
     }
+    if (!fechaValida(fecha)) {
+        alert("Por favor, indica una fecha válida.");
+        return;
+    }
 
-    const datos = await leerDatos();
-    const index = datos.findIndex(m => m.id === id);
-    
-    if (index !== -1) {
-        datos[index] = {
-            ...datos[index],
-            fecha,
-            tipo,
-            cantidad: Math.abs(cantidad),
-            concepto,
-            comentario
-        };
-        guardar(datos);
+    const ok = await modificar(lista => {
+        const idx = lista.findIndex(m => String(m.id) === String(id));
+        if (idx === -1) return false;
+        lista[idx] = { ...lista[idx], fecha, tipo, cantidad: Math.abs(cantidad), concepto, comentario };
+        return lista;
+    });
+
+    if (ok) {
+        cerrarModalEditar();
+        // Si cambió de mes, saltar a ese mes para que el usuario vea dónde ha quedado
+        const f = parseFecha(fecha);
+        if (f.m !== Number(mesSel.value) || f.y !== Number(anioSel.value)) {
+            ensureYear(f.y);
+            mesSel.value = f.m;
+            anioSel.value = f.y;
+            cargar();
+        }
+    } else if (datosCargados && !buscarPorId(id)) {
+        alert("El registro ya no existe (¿se borró desde otro dispositivo?).");
         cerrarModalEditar();
     }
 }
@@ -1034,17 +1130,75 @@ if (isGuestMode) { alert("Modo lectura: No tienes permisos para editar registros
 /* === MODAL DE COMENTARIOS === */
 const modalComentario = document.getElementById("modalComentario");
 
-async function abrirModalComentario(id) {
-    const datos = await leerDatos();
-    const registro = datos.find(m => m.id === id);
+function abrirModalComentario(id) {
+    const registro = buscarPorId(id);
     if (!registro || !registro.comentario) return;
-
     document.getElementById('textoModalComentario').textContent = registro.comentario;
     modalComentario.style.display = "flex";
 }
 
 function cerrarModalComentario() {
     modalComentario.style.display = "none";
+}
+
+/* =========================================================
+   PINTAR TABLA Y RESUMEN
+   ========================================================= */
+function cargar() {
+    const listaCompleta = datosCache;
+    let i = 0, g = 0;
+    const tablaBody = document.getElementById('tabla');
+    tablaBody.innerHTML = "";
+
+    const mes = Number(mesSel.value), anio = Number(anioSel.value);
+
+    const saldoInicialRecord = listaCompleta.find(m => m.tipo === 'saldo_inicial' && Number(m.mes) === mes && Number(m.anio) === anio);
+    document.getElementById('displaySaldoInicial').textContent =
+        saldoInicialRecord ? formatearNumero(saldoInicialRecord.cantidad) + " €" : "-";
+
+    const lista = listaCompleta.filter(m => esDelMes(m, mes, anio)).sort(ordenarMovimientos);
+
+    lista.forEach(m => {
+        const tr = document.createElement("tr");
+        const idAttr = esc(String(m.id));
+
+        const accionesHTML = isGuestMode ? '' : `
+            <button class="btn-action edit" onclick="abrirModalEditar('${idAttr}')" title="Editar registro">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+                </svg>
+            </button>
+            <button class="btn-action delete" onclick="eliminar('${idAttr}')" title="Eliminar registro">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                </svg>
+            </button>
+        `;
+
+        tr.innerHTML = `
+        <td>${esc(formatearFechaISOaDMY(m.fecha))}</td>
+        <td>
+            <div class="concepto-container">
+                <span>${esc(m.concepto || '')}</span>
+                ${m.comentario ? `<span class="badge-nota" onclick="abrirModalComentario('${idAttr}')" title="Ver comentario">💬 Nota</span>` : ''}
+            </div>
+        </td>
+        <td class="ingreso">${m.tipo == "ingreso" ? formatearNumero(m.cantidad) : ""}</td>
+        <td class="gasto">${m.tipo == "gasto" ? formatearNumero(m.cantidad) : ""}</td>
+        <td class="actions-cell">${accionesHTML}</td>
+        `;
+
+        tablaBody.appendChild(tr);
+        if (m.tipo == "ingreso") i += Number(m.cantidad); else g += Number(m.cantidad);
+    });
+
+    document.getElementById('ingresos').textContent = formatearNumero(i) + " €";
+    document.getElementById('gastos').textContent = formatearNumero(g) + " €";
+
+    const balance = i - g;
+    const saldoCard = document.getElementById('saldo');
+    saldoCard.textContent = formatearNumero(balance) + " €";
+    saldoCard.style.color = balance >= 0 ? "var(--success)" : "var(--danger)";
 }
 
 /* === MODAL DE INFORME ANUAL / PERIODO === */
@@ -1054,7 +1208,6 @@ function abrirModalInformeAnual() {
     const selectInicial = document.getElementById('mesInicial');
     const selectFinal = document.getElementById('mesFinal');
 
-    // Rellenar combos de meses si están vacíos
     if (selectInicial.options.length === 0) {
         meses.forEach((m, i) => {
             selectInicial.add(new Option(m, i));
@@ -1062,7 +1215,6 @@ function abrirModalInformeAnual() {
         });
     }
 
-    // Establecer valores por defecto (Enero como inicio, Diciembre como fin)
     selectInicial.value = 0;
     selectFinal.value = 11;
 
@@ -1073,244 +1225,307 @@ function cerrarModalInformeAnual() {
     modalInformeAnual.style.display = "none";
 }
 
+/* =========================================================
+   EXPORTAR / IMPORTAR CSV
+   ========================================================= */
+function limpiarCampoCSV(s) {
+    return String(s === undefined || s === null ? '' : s).replace(/[;\r\n]+/g, ' ').trim();
+}
+
+function generarCSV(datos) {
+    let csv = "Fecha;Concepto;Ingreso;Gasto;Comentario;Tipo;Mes;Anio\n";
+    datos.forEach(m => {
+        if (m.tipo === 'saldo_inicial') {
+            csv += `${m.fecha};Saldo Inicial;${m.cantidad};;Saldo inicial mes;saldo_inicial;${m.mes};${m.anio}\n`;
+        } else {
+            csv += `${m.fecha || ''};${limpiarCampoCSV(m.concepto)};${m.tipo == "ingreso" ? m.cantidad : ""};${m.tipo == "gasto" ? m.cantidad : ""};${limpiarCampoCSV(m.comentario)};${m.tipo || ''};;\n`;
+        }
+    });
+    return csv;
+}
 
 function exportarCSV() {
-    let csv = "Fecha;Concepto;Ingreso;Gasto;Comentario;Tipo;Mes;Anio\n";
-    leerDatos().then(datos => {
-        datos.forEach(m => {
-            if (m.tipo === 'saldo_inicial') {
-                csv += `${m.fecha};Saldo Inicial;${m.cantidad};;Saldo inicial mes;saldo_inicial;${m.mes};${m.anio}\n`;
-            } else {
-                csv += `${m.fecha};${m.concepto || ''};${m.tipo == "ingreso" ? m.cantidad : ""};${m.tipo == "gasto" ? m.cantidad : ""};${m.comentario || ''};${m.tipo};;\n`;
-            }
-        });
-        descargar(csv, "finanzas.csv", "text/csv");
-    });
+    descargar("\uFEFF" + generarCSV(leerDatos()), "finanzas.csv", "text/csv;charset=utf-8");
+}
+
+function claveMovimiento(m) {
+    return [m.tipo, m.fecha, String(m.concepto || '').trim(), Number(m.cantidad).toFixed(2), String(m.comentario || '').trim()].join('|');
 }
 
 function importarCSV(input) {
-    if (isGuestMode) { 
-        alert("Modo lectura: No tienes permisos para importar archivos."); 
-        return; 
+    if (isGuestMode) {
+        alert("Modo lectura: No tienes permisos para importar archivos.");
+        input.value = '';
+        return;
     }
-
+    if (!datosCargados) {
+        alert("Los datos aún se están cargando. Inténtalo de nuevo en un momento.");
+        input.value = '';
+        return;
+    }
     if (!input.files.length) return;
+
     const r = new FileReader();
     r.onload = async e => {
-        const lineas = e.target.result.split("\n").slice(1);
-        const nuevasFilas = [];
-        
+        let texto = String(e.target.result || '').replace(/^\uFEFF/, '');
+        const lineas = texto.split(/\r?\n/).slice(1);
+        const nuevas = [];
+        let invalidas = 0;
+
         lineas.forEach(l => {
             if (!l.trim()) return;
-            const partes = l.split(";");
-            const f = partes[0];
-            const c = partes[1];
-            const i = partes[2];
-            const g = partes[3];
-            const co = partes[4];
-            const tipoCol = partes[5];
-            const mesCol = partes[6];
-            const anioCol = partes[7];
+            const p = l.split(";");
+            const f = (p[0] || '').trim();
+            const c = (p[1] || '').trim();
+            const i = parseNumero(p[2]);
+            const g = parseNumero(p[3]);
+            const co = (p[4] || '').trim();
+            const tipoCol = (p[5] || '').trim();
+            const mesCol = (p[6] || '').trim();
+            const anioCol = (p[7] || '').trim();
 
-            if (tipoCol === 'saldo_inicial' || (c === 'Saldo Inicial' && mesCol !== undefined && mesCol !== '')) {
-                let mesVal = (mesCol !== undefined && mesCol !== '' && !isNaN(mesCol)) ? parseInt(mesCol) : (f ? new Date(f).getMonth() : 0);
-                let anioVal = (anioCol !== undefined && anioCol !== '' && !isNaN(anioCol)) ? parseInt(anioCol) : (f ? new Date(f).getFullYear() : anioSel.value);
-                let cantidadVal = +(i || g || 0);
-
-                nuevasFilas.push({
-                    id: Date.now() + Math.random(),
+            if (tipoCol === 'saldo_inicial' || (c === 'Saldo Inicial' && mesCol !== '')) {
+                let mesVal = (mesCol !== '' && !isNaN(mesCol)) ? parseInt(mesCol, 10) : (fechaValida(f) ? parseFecha(f).m : NaN);
+                let anioVal = (anioCol !== '' && !isNaN(anioCol)) ? parseInt(anioCol, 10) : (fechaValida(f) ? parseFecha(f).y : NaN);
+                let cant = !isNaN(i) ? i : g;
+                if (isNaN(mesVal) || isNaN(anioVal) || isNaN(cant)) { invalidas++; return; }
+                nuevas.push({
+                    id: nuevoId(),
                     tipo: 'saldo_inicial',
                     mes: mesVal,
                     anio: anioVal,
-                    cantidad: Math.abs(parseFloat(cantidadVal)),
-                    fecha: f || `${anioVal}-${String(mesVal + 1).padStart(2, '0')}-01`
+                    cantidad: cant,
+                    fecha: fechaValida(f) ? f : `${anioVal}-${String(mesVal + 1).padStart(2, '0')}-01`
                 });
             } else {
-                nuevasFilas.push({
-                    id: Date.now() + Math.random(),
-                    fecha: f,
+                const tieneIngreso = !isNaN(i) && i !== 0;
+                const tieneGasto = !isNaN(g) && g !== 0;
+                let tipo, cant;
+                if (tieneIngreso) { tipo = "ingreso"; cant = i; }
+                else if (tieneGasto) { tipo = "gasto"; cant = g; }
+                else if (tipoCol === "ingreso" || tipoCol === "gasto") { tipo = tipoCol; cant = !isNaN(i) ? i : (!isNaN(g) ? g : NaN); }
+                if (!fechaValida(f) || !tipo || isNaN(cant)) { invalidas++; return; }
+                nuevas.push({
+                    id: nuevoId(),
+                    fecha: f.substring(0, 10),
                     concepto: c,
-                    tipo: i ? "ingreso" : "gasto",
-                    cantidad: Math.abs(parseFloat(i || g || 0)),
-                    comentario: co ? co.trim() : ""
+                    tipo: tipo,
+                    cantidad: Math.abs(cant),
+                    comentario: co
                 });
             }
         });
 
-        try { 
-            guardar(nuevasFilas); 
-            alert("Datos y saldo inicial importados correctamente.");
-            cargar();
-        } catch (err) { 
-            alert("No se pudo importar el archivo."); 
+        input.value = '';
+
+        if (!nuevas.length) {
+            alert("No se encontraron registros válidos en el archivo." + (invalidas ? `\nFilas inválidas ignoradas: ${invalidas}` : ""));
+            return;
         }
+
+        // Calcular qué es realmente nuevo (sin duplicar lo que ya existe)
+        const conteo = new Map();
+        datosCache.forEach(m => {
+            if (m.tipo === 'saldo_inicial') return;
+            const k = claveMovimiento(m);
+            conteo.set(k, (conteo.get(k) || 0) + 1);
+        });
+        const saldosExistentes = new Set(datosCache.filter(m => m.tipo === 'saldo_inicial').map(m => `${Number(m.anio)}-${Number(m.mes)}`));
+
+        const aAnadir = [];
+        let duplicados = 0;
+        nuevas.forEach(m => {
+            if (m.tipo === 'saldo_inicial') {
+                const k = `${Number(m.anio)}-${Number(m.mes)}`;
+                if (saldosExistentes.has(k)) { duplicados++; return; }
+                saldosExistentes.add(k);
+                aAnadir.push(m);
+            } else {
+                const k = claveMovimiento(m);
+                const n = conteo.get(k) || 0;
+                if (n > 0) { conteo.set(k, n - 1); duplicados++; return; }
+                aAnadir.push(m);
+            }
+        });
+
+        if (!aAnadir.length) {
+            alert(`No hay nada nuevo que importar. ${duplicados} registros ya existían.`);
+            return;
+        }
+
+        const msg = `Se añadirán ${aAnadir.length} registros nuevos.\n` +
+                    `Ya existentes (ignorados): ${duplicados}\n` +
+                    (invalidas ? `Filas inválidas (ignoradas): ${invalidas}\n` : '') +
+                    `\nTus datos actuales NO se borran. Antes de importar se descargará una copia de seguridad.\n\n¿Continuar?`;
+        if (!confirm(msg)) return;
+
+        // Copia de seguridad automática antes de tocar nada
+        const d = new Date();
+        const stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        descargar("\uFEFF" + generarCSV(datosCache), `backup_antes_de_importar_${stamp}.csv`, "text/csv;charset=utf-8");
+
+        const ok = await modificar(lista => {
+            const claves = new Set(lista.map(m => String(m.id)));
+            aAnadir.forEach(m => {
+                while (claves.has(String(m.id))) m.id = nuevoId();
+                claves.add(String(m.id));
+                lista.push(m);
+            });
+            return lista;
+        });
+
+        if (ok) alert(`Importación completada: ${aAnadir.length} registros añadidos.`);
     };
     r.readAsText(input.files[0]);
 }
 
-async function generarPDF(){
+/* =========================================================
+   PDF
+   ========================================================= */
+function generarPDF() {
+    const { jsPDF } = window.jspdf;
     const pdf = new jsPDF("p", "mm", "a4");
     let y = 20;
 
-    pdf.setFontSize(16); 
+    const mes = Number(mesSel.value), anio = Number(anioSel.value);
+
+    pdf.setFontSize(16);
     pdf.setFont("helvetica", "bold");
-    pdf.text(`INFORME INGRESOS Y GASTO DEL ${meses[mesSel.value].toUpperCase()} ${anioSel.value}`, 105, y, { align: "center" });
-    
-    y += 12; 
-    pdf.setFontSize(11); 
+    pdf.text(`INFORME INGRESOS Y GASTO DEL ${meses[mes].toUpperCase()} ${anio}`, 105, y, { align: "center" });
+
+    y += 12;
+    pdf.setFontSize(11);
     pdf.setFont("helvetica", "normal");
 
-    // Obtener el saldo del día 1 del mes visible en pantalla
     const saldoInicialTexto = document.getElementById('displaySaldoInicial').textContent;
 
-    // Resumen de la cabecera
     pdf.text(`Saldo cuenta inicio mes: ${saldoInicialTexto}`, 20, y); y += 6;
     pdf.text(`Total ingresos: ${document.getElementById('ingresos').textContent}`, 20, y); y += 6;
     pdf.text(`Total gastos: ${document.getElementById('gastos').textContent}`, 20, y); y += 6;
     pdf.text(`Saldo mes: ${document.getElementById('saldo').textContent}`, 20, y); y += 12;
 
-    // Encabezados de la tabla de movimientos
-    pdf.setFont("helvetica", "bold"); 
-    pdf.text("Fecha", 20, y); 
-    pdf.text("Concepto", 50, y);
-    pdf.text("Ingreso", 135, y, { align: "right" }); 
-    pdf.text("Gasto", 180, y, { align: "right" });
-    
-    y += 4; 
-    pdf.line(20, y, 190, y); 
-    y += 6; 
-    pdf.setFont("helvetica", "normal");
-
-    // Imprimir el detalle de movimientos
-    const datos = await leerDatos();
-    datos.filter(m => {
-        if (!m || !m.fecha || m.tipo === 'saldo_inicial') return false; // Excluir registro de saldo inicial de la lista
-        const f = new Date(m.fecha);
-        return f.getMonth() == mesSel.value && f.getFullYear() == anioSel.value;
-    })
-    .sort((a, b) => new Date(a.fecha) - new Date(b.fecha))
-    .forEach(m => {
-        if (y > 270) {
-            pdf.addPage();
-            y = 20;
-        }
-        pdf.text(formatearFechaISOaDMY(m.fecha), 20, y);
-        pdf.text((m.concepto || '').substring(0, 45), 50, y);
-        pdf.text(m.tipo == "ingreso" ? formatearNumero(m.cantidad) : "", 135, y, { align: "right" });
-        pdf.text(m.tipo == "gasto" ? formatearNumero(m.cantidad) : "", 180, y, { align: "right" });
+    const cabecera = () => {
+        pdf.setFont("helvetica", "bold");
+        pdf.text("Fecha", 20, y);
+        pdf.text("Concepto", 50, y);
+        pdf.text("Ingreso", 135, y, { align: "right" });
+        pdf.text("Gasto", 180, y, { align: "right" });
+        y += 4;
+        pdf.line(20, y, 190, y);
         y += 6;
-    });
+        pdf.setFont("helvetica", "normal");
+    };
+    cabecera();
 
-    pdf.save(`Informe_${meses[mesSel.value]}_${anioSel.value}.pdf`);
+    datosCache
+        .filter(m => esDelMes(m, mes, anio))
+        .sort(ordenarMovimientos)
+        .forEach(m => {
+            if (y > 270) {
+                pdf.addPage();
+                y = 20;
+                cabecera();
+            }
+            pdf.text(formatearFechaISOaDMY(m.fecha), 20, y);
+            pdf.text(String(m.concepto || '').substring(0, 45), 50, y);
+            pdf.text(m.tipo == "ingreso" ? formatearNumero(m.cantidad) : "", 135, y, { align: "right" });
+            pdf.text(m.tipo == "gasto" ? formatearNumero(m.cantidad) : "", 180, y, { align: "right" });
+            y += 6;
+        });
+
+    pdf.save(`Informe_${meses[mes]}_${anio}.pdf`);
 }
 
-/* === INFORME ANUAL PDF === */
-/* === INFORME PERIODO / ANUAL PDF === */
-async function generarPDFAnual() {
+function generarPDFAnual() {
+    const { jsPDF } = window.jspdf;
     const mesIni = parseInt(document.getElementById('mesInicial').value);
     const mesFin = parseInt(document.getElementById('mesFinal').value);
 
-    // Validación de rango de meses
     if (mesIni > mesFin) {
         alert("El mes inicial no puede ser posterior al mes final.");
         return;
     }
 
     const anio = parseInt(anioSel.value);
-    const datos = await leerDatos();
 
-    // Estructura para almacenar los datos por mes dentro del rango
     const mesesData = {};
     for (let i = mesIni; i <= mesFin; i++) {
         mesesData[i] = { saldoInicial: null, ingresos: 0, gastos: 0 };
     }
 
-    // Procesar los registros de la base de datos
-    datos.forEach(m => {
+    datosCache.forEach(m => {
         if (!m) return;
 
-        // Recuperar Saldo inicial del mes si existe
-        if (m.tipo === 'saldo_inicial' && parseInt(m.anio) === anio) {
-            const mesIdx = parseInt(m.mes);
-            if (mesIdx >= mesIni && mesIdx <= mesFin) {
-                mesesData[mesIdx].saldoInicial = m.cantidad;
+        if (m.tipo === 'saldo_inicial') {
+            if (parseInt(m.anio) === anio) {
+                const mesIdx = parseInt(m.mes);
+                if (mesIdx >= mesIni && mesIdx <= mesFin) mesesData[mesIdx].saldoInicial = Number(m.cantidad);
             }
-        } 
-        // Recuperar Ingresos y Gastos
-        else if (m.fecha && m.tipo !== 'saldo_inicial') {
-            const f = new Date(m.fecha);
-            if (f.getFullYear() === anio) {
-                const mesIdx = f.getMonth();
-                if (mesIdx >= mesIni && mesIdx <= mesFin) {
-                    if (m.tipo === "ingreso") {
-                        mesesData[mesIdx].ingresos += m.cantidad;
-                    } else if (m.tipo === "gasto") {
-                        mesesData[mesIdx].gastos += m.cantidad;
-                    }
-                }
+        } else if (esMovimiento(m)) {
+            const f = parseFecha(m.fecha);
+            if (f.y === anio && f.m >= mesIni && f.m <= mesFin) {
+                if (m.tipo === "ingreso") mesesData[f.m].ingresos += Number(m.cantidad);
+                else mesesData[f.m].gastos += Number(m.cantidad);
             }
         }
     });
 
-    // Crear el documento PDF
     const pdf = new jsPDF("p", "mm", "a4");
     let y = 20;
 
     pdf.setFontSize(15);
     pdf.setFont("helvetica", "bold");
-    
-    const tituloPeriodo = (mesIni === mesFin) 
-        ? `${meses[mesIni].toUpperCase()} ${anio}` 
+
+    const tituloPeriodo = (mesIni === mesFin)
+        ? `${meses[mesIni].toUpperCase()} ${anio}`
         : `${meses[mesIni].toUpperCase()} - ${meses[mesFin].toUpperCase()} ${anio}`;
 
     pdf.text(`INFORME DE INGRESOS Y GASTOS (${tituloPeriodo})`, 105, y, { align: "center" });
     y += 15;
 
-    // Cabecera de la tabla (5 columnas ajustadas a ancho A4)
-    pdf.setFontSize(10);
-    pdf.text("Mes", 15, y);
-    pdf.text("Saldo Día 1", 65, y, { align: "right" });
-    pdf.text("Ingresos", 105, y, { align: "right" });
-    pdf.text("Gastos", 145, y, { align: "right" });
-    pdf.text("Saldo mes", 195, y, { align: "right" });
-    y += 4;
-    pdf.line(15, y, 195, y);
-    y += 7;
-
-    pdf.setFont("helvetica", "normal");
+    const cabecera = () => {
+        pdf.setFontSize(10);
+        pdf.setFont("helvetica", "bold");
+        pdf.text("Mes", 15, y);
+        pdf.text("Saldo Día 1", 65, y, { align: "right" });
+        pdf.text("Ingresos", 105, y, { align: "right" });
+        pdf.text("Gastos", 145, y, { align: "right" });
+        pdf.text("Saldo mes", 195, y, { align: "right" });
+        y += 4;
+        pdf.line(15, y, 195, y);
+        y += 7;
+        pdf.setFont("helvetica", "normal");
+    };
+    cabecera();
 
     let totalIngresos = 0;
     let totalGastos = 0;
 
-    // Recorrer los meses seleccionados e imprimirlos
     for (let i = mesIni; i <= mesFin; i++) {
         const ing = mesesData[i].ingresos;
         const gas = mesesData[i].gastos;
         const saldoIni = mesesData[i].saldoInicial;
 
-        const saldoMes = ing - gas;
         totalIngresos += ing;
         totalGastos += gas;
 
         if (y > 270) {
             pdf.addPage();
             y = 20;
+            cabecera();
         }
 
-        const strSaldoIni = (saldoIni !== null && saldoIni !== undefined) 
-            ? formatearNumero(saldoIni) + " €" 
-            : "-";
+        const strSaldoIni = (saldoIni !== null) ? formatearNumero(saldoIni) + " €" : "-";
 
         pdf.text(meses[i], 15, y);
         pdf.text(strSaldoIni, 65, y, { align: "right" });
         pdf.text(formatearNumero(ing) + " €", 105, y, { align: "right" });
         pdf.text(formatearNumero(gas) + " €", 145, y, { align: "right" });
-        pdf.text(formatearNumero(saldoMes) + " €", 195, y, { align: "right" });
+        pdf.text(formatearNumero(ing - gas) + " €", 195, y, { align: "right" });
         y += 7;
     }
 
-    // Fila de totales del periodo
-    const saldoAnual = totalIngresos - totalGastos;
+    if (y > 262) { pdf.addPage(); y = 20; }
     y += 2;
     pdf.line(15, y, 195, y);
     y += 7;
@@ -1320,9 +1535,8 @@ async function generarPDFAnual() {
     pdf.text("-", 65, y, { align: "right" });
     pdf.text(formatearNumero(totalIngresos) + " €", 105, y, { align: "right" });
     pdf.text(formatearNumero(totalGastos) + " €", 145, y, { align: "right" });
-    pdf.text(formatearNumero(saldoAnual) + " €", 195, y, { align: "right" });
+    pdf.text(formatearNumero(totalIngresos - totalGastos) + " €", 195, y, { align: "right" });
 
-    // Cerrar modal y descargar
     cerrarModalInformeAnual();
 
     const nombreArchivo = (mesIni === mesFin)
@@ -1332,40 +1546,20 @@ async function generarPDFAnual() {
     pdf.save(nombreArchivo);
 }
 
-function formatearFechaISOaDMY(f){
-    if(!f) return "";
-    const [y,m,d]=f.split("-");
-    return `${d}/${m}/${y}`;
-}
-
-function formatearNumero(num) {
-    if (isNaN(num) || num === null || num === undefined) return "0,00";
-    let numeroFFixed = Number(num).toFixed(2);
-    let partes = numeroFFixed.split('.');
-    partes[0] = partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-    return partes.join(',');
-}
-
-function descargar(c,n,t){
-    const a=document.createElement("a");
-    a.href=URL.createObjectURL(new Blob([c],{type:t}));
-    a.download=n; a.click();
-}
-
+/* =========================================================
+   EVENTOS GLOBALES
+   ========================================================= */
 mesSel.onchange = () => { actualizarFechaFormulario(); cargar(); };
 anioSel.onchange = () => { actualizarFechaFormulario(); cargar(); };
 
-window.agregar=agregar; window.eliminar=eliminar; window.exportarCSV=exportarCSV;
-window.importarCSV=importarCSV; window.generarPDF=generarPDF; window.cerrarSesion=cerrarSesion;
-window.navegarMes=navegarMes; window.volverAHoy=volverAHoy;
-window.abrirModalEditar=abrirModalEditar; window.cerrarModalEditar=cerrarModalEditar; window.guardarEdicion=guardarEdicion;
-window.generarPDFAnual=generarPDFAnual; window.editarSaldoInicial=editarSaldoInicial;
-window.abrirModalComentario=abrirModalComentario; window.cerrarModalComentario=cerrarModalComentario;
-
+window.agregar = agregar; window.eliminar = eliminar; window.exportarCSV = exportarCSV;
+window.importarCSV = importarCSV; window.generarPDF = generarPDF; window.cerrarSesion = cerrarSesion;
+window.navegarMes = navegarMes; window.volverAHoy = volverAHoy;
+window.abrirModalEditar = abrirModalEditar; window.cerrarModalEditar = cerrarModalEditar; window.guardarEdicion = guardarEdicion;
+window.generarPDFAnual = generarPDFAnual; window.editarSaldoInicial = editarSaldoInicial;
+window.abrirModalComentario = abrirModalComentario; window.cerrarModalComentario = cerrarModalComentario;
 window.abrirModalInformeAnual = abrirModalInformeAnual;
 window.cerrarModalInformeAnual = cerrarModalInformeAnual;
-
-
 </script>
 </body>
 </html>
