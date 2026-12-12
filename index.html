@@ -311,6 +311,20 @@ th:nth-child(3), th:nth-child(4) { text-align: right; }
     background: var(--danger-light);
     color: var(--danger);
 }
+.btn-action.reuse:hover {
+    background: var(--success-light);
+    color: var(--success);
+}
+.tabla-vacia { text-align: center; color: var(--text-muted); padding: 24px 0; }
+
+/* Aviso emergente */
+#toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
+    background: #0f172a; color: #fff; padding: 12px 18px; border-radius: 10px;
+    font-size: 14px; font-weight: 500; z-index: 3000; opacity: 0; pointer-events: none;
+    transition: opacity .25s, transform .25s; max-width: calc(100% - 32px); text-align: center;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 /* Footer Acciones */
 .footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
@@ -413,14 +427,43 @@ input[type="file"] { display: none; }
     }
     #concepto, #comentario { grid-column: span 1; }
     .form button { grid-column: span 1; padding: 14px; }
+    /* === VISTA DE TARJETAS EN MÓVIL === */
     .table-container {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        overflow: visible;
     }
-    table {
-        min-width: 650px;
+    table, tbody { display: block; width: 100%; }
+    thead { display: none; }
+    tr.mov {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "fecha acciones"
+            "concepto concepto"
+            "importe importe";
+        row-gap: 6px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.02);
     }
-    th, td { padding: 12px 16px; }
+    tr.mov td { border: none; padding: 0; font-size: 14px; }
+    tr.mov td.c-fecha { grid-area: fecha; color: var(--text-muted); font-size: 13px; align-self: center; }
+    tr.mov td.c-concepto { grid-area: concepto; font-weight: 600; }
+    tr.mov td.c-concepto .concepto-container { justify-content: flex-start; flex-wrap: wrap; }
+    tr.mov td.ingreso, tr.mov td.gasto { grid-area: importe; text-align: left; font-size: 20px; font-weight: 700; }
+    tr.mov td.ingreso:empty, tr.mov td.gasto:empty { display: none; }
+    tr.mov td.ingreso::before { content: "+ "; }
+    tr.mov td.gasto::before { content: "− "; }
+    tr.mov td.ingreso::after, tr.mov td.gasto::after { content: " €"; }
+    tr.mov td.actions-cell { grid-area: acciones; padding: 0; gap: 2px; justify-content: flex-end; }
+    tr.mov .btn-action { padding: 10px; }
+    tr.mov .btn-action svg { width: 20px; height: 20px; }
+    .tabla-vacia { text-align: center; color: var(--text-muted); padding: 24px 0; }
     .footer {
         flex-direction: column;
         gap: 16px;
@@ -528,7 +571,7 @@ input[type="file"] { display: none; }
                         <th>Concepto</th>
                         <th>Ingresos</th>
                         <th>Gastos</th>
-                        <th style="width: 80px; text-align: center;">Acciones</th>
+                        <th style="width: 120px; text-align: center;">Acciones</th>
                     </tr>
                 </thead>
                 <tbody id="tabla"></tbody>
@@ -552,7 +595,7 @@ input[type="file"] { display: none; }
 
 <div id="modalEditar">
   <div class="modal-card">
-    <h2 style="margin-top: 0; margin-bottom: 24px;">Editar registro</h2>
+    <h2 id="modalTitulo" style="margin-top: 0; margin-bottom: 24px;">Editar registro</h2>
     <input type="hidden" id="editId">
 
     <div class="modal-form-group">
@@ -581,10 +624,12 @@ input[type="file"] { display: none; }
 
     <div style="display: flex; gap: 12px; margin-top: 24px; justify-content: flex-end;">
         <button onclick="cerrarModalEditar()" style="background:#e2e8f0; color:var(--text-main); border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600;">Cancelar</button>
-        <button onclick="guardarEdicion()" style="background:var(--primary); color:white; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600;">Guardar cambios</button>
+        <button id="btnGuardarModal" onclick="guardarEdicion()" style="background:var(--primary); color:white; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600;">Guardar cambios</button>
     </div>
   </div>
 </div>
+
+<div id="toast"></div>
 
 <div id="modalComentario">
   <div class="modal-card">
@@ -965,6 +1010,71 @@ function leerDatos() {
     return datosCache;
 }
 
+/* =========================================================
+   AVISOS, SALTO DE MES Y FECHAS
+   ========================================================= */
+let toastTimer = null;
+function mostrarAviso(texto) {
+    const t = document.getElementById('toast');
+    t.textContent = texto;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// Va a un mes/año concreto y repinta
+function irAMes(y, m) {
+    ensureYear(y);
+    mesSel.value = m;
+    anioSel.value = y;
+    actualizarFechaFormulario();
+    cargar();
+}
+
+// Si la fecha cae en otro mes distinto del que se está viendo, salta a ese mes. Devuelve true si saltó.
+function saltarAMesDe(fecha, mensaje) {
+    if (!fechaValida(fecha)) return false;
+    const f = parseFecha(fecha);
+    if (f.m === Number(mesSel.value) && f.y === Number(anioSel.value)) return false;
+    irAMes(f.y, f.m);
+    mostrarAviso(`${mensaje} · te llevo a ${meses[f.m]} ${f.y}`);
+    return true;
+}
+
+// Mismo día del mes siguiente (si no existe, el último día; ej. 31 ene -> 28 feb)
+function fechaMesSiguiente(fecha) {
+    const f = parseFecha(fecha);
+    let m = f.m + 1, y = f.y;
+    if (m > 11) { m = 0; y += 1; }
+    const ultimo = new Date(y, m + 1, 0).getDate();
+    const d = Math.min(f.d, ultimo);
+    return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+}
+
+// Devuelve un texto de aviso si la fecha es rara, o '' si está bien. bloquea=true si es imposible.
+function avisoFecha(fecha) {
+    if (!fechaValida(fecha)) return { texto: 'La fecha no es válida.', bloquea: true };
+    const p = parseFecha(fecha);
+    const d = new Date(p.y, p.m, p.d);
+    if (d.getFullYear() !== p.y || d.getMonth() !== p.m || d.getDate() !== p.d) {
+        return { texto: `La fecha ${formatearFechaISOaDMY(fecha)} no existe en el calendario.`, bloquea: true };
+    }
+    const h = new Date();
+    const hoyUTC = Date.UTC(h.getFullYear(), h.getMonth(), h.getDate());
+    const dias = Math.round((Date.UTC(p.y, p.m, p.d) - hoyUTC) / 86400000);
+    if (dias > 31) return { texto: `La fecha ${formatearFechaISOaDMY(fecha)} está a ${dias} días en el futuro (más de 31).`, bloquea: false };
+    if (dias < -730) return { texto: `La fecha ${formatearFechaISOaDMY(fecha)} es de hace más de 2 años.`, bloquea: false };
+    return null;
+}
+
+// true = se puede guardar (sin aviso, o el usuario lo confirma)
+function confirmarFecha(fecha) {
+    const a = avisoFecha(fecha);
+    if (!a) return true;
+    if (a.bloquea) { alert(a.texto); return false; }
+    return confirm(a.texto + "\n\n¿Seguro que quieres guardarla así?");
+}
+
 function buscarPorId(id) {
     return datosCache.find(m => String(m.id) === String(id));
 }
@@ -990,6 +1100,8 @@ async function agregar() {
         alert("Por favor, indica una fecha válida.");
         return;
     }
+    if (!confirmarFecha(fechaInput.value)) return;
+    const fechaGuardada = fechaInput.value;
 
     const nuevo = {
         id: nuevoId(),
@@ -1009,7 +1121,8 @@ async function agregar() {
         cantidadInput.value = '';
         conceptoInput.value = '';
         comentarioInput.value = '';
-        actualizarFechaFormulario();
+        // Si la fecha es de otro mes, saltar a ese mes para ver dónde ha quedado
+        if (!saltarAMesDe(fechaGuardada, 'Registro añadido')) actualizarFechaFormulario();
     }
 }
 
@@ -1066,23 +1179,40 @@ async function editarSaldoInicial() {
 /* === MODAL DE EDICIÓN === */
 const modalEditar = document.getElementById("modalEditar");
 
-function abrirModalEditar(id) {
-    if (isGuestMode) return;
-    const registro = buscarPorId(id);
-    if (!registro) { alert("No se encontró el registro."); return; }
+let modalModo = 'editar';   // 'editar' | 'reutilizar'
+let guardandoModal = false;
 
-    document.getElementById('editId').value = String(registro.id);
-    document.getElementById('editFecha').value = registro.fecha || '';
+function rellenarModal(registro, fecha, modo) {
+    modalModo = modo;
+    document.getElementById('modalTitulo').textContent = modo === 'reutilizar' ? 'Reutilizar apunte' : 'Editar registro';
+    document.getElementById('btnGuardarModal').textContent = modo === 'reutilizar' ? 'Añadir apunte' : 'Guardar cambios';
+    document.getElementById('editId').value = modo === 'reutilizar' ? '' : String(registro.id);
+    document.getElementById('editFecha').value = fecha || '';
     document.getElementById('editTipo').value = registro.tipo || 'gasto';
     document.getElementById('editCantidad').value = registro.cantidad || 0;
     document.getElementById('editConcepto').value = registro.concepto || '';
     document.getElementById('editComentario').value = registro.comentario || '';
-
     modalEditar.style.display = "flex";
+}
+
+function abrirModalEditar(id) {
+    if (isGuestMode) return;
+    const registro = buscarPorId(id);
+    if (!registro) { alert("No se encontró el registro."); return; }
+    rellenarModal(registro, registro.fecha || '', 'editar');
+}
+
+// Reutilizar: abre el modal con los datos del apunte y la fecha del mes siguiente. Al guardar se CREA un registro nuevo.
+function abrirModalReutilizar(id) {
+    if (isGuestMode) return;
+    const registro = buscarPorId(id);
+    if (!registro) { alert("No se encontró el registro."); return; }
+    rellenarModal(registro, fechaMesSiguiente(registro.fecha), 'reutilizar');
 }
 
 function cerrarModalEditar() {
     modalEditar.style.display = "none";
+    modalModo = 'editar';
 }
 
 async function guardarEdicion() {
@@ -1103,27 +1233,36 @@ async function guardarEdicion() {
         alert("Por favor, indica una fecha válida.");
         return;
     }
+    if (!confirmarFecha(fecha)) return;
 
-    const ok = await modificar(lista => {
-        const idx = lista.findIndex(m => String(m.id) === String(id));
-        if (idx === -1) return false;
-        lista[idx] = { ...lista[idx], fecha, tipo, cantidad: Math.abs(cantidad), concepto, comentario };
-        return lista;
-    });
+    if (guardandoModal) return; // evita doble clic (crearía el apunte dos veces)
+    guardandoModal = true;
+    const reutilizando = (modalModo === 'reutilizar');
 
-    if (ok) {
-        cerrarModalEditar();
-        // Si cambió de mes, saltar a ese mes para que el usuario vea dónde ha quedado
-        const f = parseFecha(fecha);
-        if (f.m !== Number(mesSel.value) || f.y !== Number(anioSel.value)) {
-            ensureYear(f.y);
-            mesSel.value = f.m;
-            anioSel.value = f.y;
-            cargar();
+    try {
+        let ok;
+        if (reutilizando) {
+            const nuevo = { id: nuevoId(), fecha, tipo, concepto, comentario, cantidad: Math.abs(cantidad) };
+            ok = await modificar(lista => { lista.push(nuevo); return lista; });
+        } else {
+            ok = await modificar(lista => {
+                const idx = lista.findIndex(m => String(m.id) === String(id));
+                if (idx === -1) return false;
+                lista[idx] = { ...lista[idx], fecha, tipo, cantidad: Math.abs(cantidad), concepto, comentario };
+                return lista;
+            });
         }
-    } else if (datosCargados && !buscarPorId(id)) {
-        alert("El registro ya no existe (¿se borró desde otro dispositivo?).");
-        cerrarModalEditar();
+
+        if (ok) {
+            cerrarModalEditar();
+            const saltó = saltarAMesDe(fecha, reutilizando ? 'Apunte añadido' : 'Cambios guardados');
+            if (!saltó && reutilizando) mostrarAviso('Apunte añadido');
+        } else if (!reutilizando && datosCargados && !buscarPorId(id)) {
+            alert("El registro ya no existe (¿se borró desde otro dispositivo?).");
+            cerrarModalEditar();
+        }
+    } finally {
+        guardandoModal = false;
     }
 }
 
@@ -1160,9 +1299,15 @@ function cargar() {
 
     lista.forEach(m => {
         const tr = document.createElement("tr");
+        tr.className = "mov";
         const idAttr = esc(String(m.id));
 
         const accionesHTML = isGuestMode ? '' : `
+            <button class="btn-action reuse" onclick="abrirModalReutilizar('${idAttr}')" title="Reutilizar apunte (mes siguiente)">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" />
+                </svg>
+            </button>
             <button class="btn-action edit" onclick="abrirModalEditar('${idAttr}')" title="Editar registro">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
@@ -1176,8 +1321,8 @@ function cargar() {
         `;
 
         tr.innerHTML = `
-        <td>${esc(formatearFechaISOaDMY(m.fecha))}</td>
-        <td>
+        <td class="c-fecha">${esc(formatearFechaISOaDMY(m.fecha))}</td>
+        <td class="c-concepto">
             <div class="concepto-container">
                 <span>${esc(m.concepto || '')}</span>
                 ${m.comentario ? `<span class="badge-nota" onclick="abrirModalComentario('${idAttr}')" title="Ver comentario">💬 Nota</span>` : ''}
@@ -1191,6 +1336,12 @@ function cargar() {
         tablaBody.appendChild(tr);
         if (m.tipo == "ingreso") i += Number(m.cantidad); else g += Number(m.cantidad);
     });
+
+    if (!lista.length) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td colspan="5" class="tabla-vacia">No hay movimientos este mes</td>`;
+        tablaBody.appendChild(tr);
+    }
 
     document.getElementById('ingresos').textContent = formatearNumero(i) + " €";
     document.getElementById('gastos').textContent = formatearNumero(g) + " €";
@@ -1353,9 +1504,11 @@ function importarCSV(input) {
             return;
         }
 
+        const raras = aAnadir.filter(m => m.tipo !== 'saldo_inicial' && avisoFecha(m.fecha)).length;
         const msg = `Se añadirán ${aAnadir.length} registros nuevos.\n` +
                     `Ya existentes (ignorados): ${duplicados}\n` +
                     (invalidas ? `Filas inválidas (ignoradas): ${invalidas}\n` : '') +
+                    (raras ? `⚠ Con fecha rara (futura, muy antigua o inexistente): ${raras}\n` : '') +
                     `\nTus datos actuales NO se borran. Antes de importar se descargará una copia de seguridad.\n\n¿Continuar?`;
         if (!confirm(msg)) return;
 
@@ -1555,6 +1708,7 @@ anioSel.onchange = () => { actualizarFechaFormulario(); cargar(); };
 window.agregar = agregar; window.eliminar = eliminar; window.exportarCSV = exportarCSV;
 window.importarCSV = importarCSV; window.generarPDF = generarPDF; window.cerrarSesion = cerrarSesion;
 window.navegarMes = navegarMes; window.volverAHoy = volverAHoy;
+window.abrirModalReutilizar = abrirModalReutilizar;
 window.abrirModalEditar = abrirModalEditar; window.cerrarModalEditar = cerrarModalEditar; window.guardarEdicion = guardarEdicion;
 window.generarPDFAnual = generarPDFAnual; window.editarSaldoInicial = editarSaldoInicial;
 window.abrirModalComentario = abrirModalComentario; window.cerrarModalComentario = cerrarModalComentario;
