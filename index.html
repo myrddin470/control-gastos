@@ -485,6 +485,107 @@ input[type="file"] { display: none; }
         margin-top: 4px;
     }
 }
+
+/* Fase 1 — diseño compacto y conciliación bancaria */
+:root{--bg-main:#f4f6fa;--primary:#2459a9;--primary-hover:#194785;--success:#087b62;--danger:#bf394a;--border:#e0e6ef;--text-main:#192b40;--text-muted:#5c6e83}
+.app{max-width:1280px;padding:24px 24px 40px}
+.header-app{margin:0 0 24px;padding:0 0 18px;gap:16px;flex-direction:row;align-items:center}
+.brand,.top-tools,.recon-heading,.recon-actions{display:flex;align-items:center;gap:12px}
+.brand-mark{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:12px;background:#193b65;color:white}
+.brand-mark svg,.recon-icon svg{width:24px;height:24px}
+h1{font-size:19px;letter-spacing:-.4px}
+.brand-sub{color:var(--text-muted);font-size:12px;font-weight:600;letter-spacing:.08em}
+.top-tools{gap:7px;flex-shrink:0}
+.tool-menu{position:relative}
+.tool-button{display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:#fff;color:var(--text-main);font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;list-style:none}
+.tool-button::-webkit-details-marker{display:none}
+.tool-button svg,.reconcile-btn svg{width:18px;height:18px;flex:none}
+.tool-button:hover,.tool-menu[open] .tool-button{background:#eaf0fa;color:var(--primary)}
+.exit-tool{color:var(--text-muted)}
+.tool-popover{z-index:20;position:absolute;right:0;top:calc(100% + 6px);min-width:190px;background:white;border:1px solid var(--border);border-radius:12px;padding:5px;box-shadow:0 12px 30px #193b6520}
+.menu-option{background:transparent;border:none;border-radius:7px;color:var(--text-main);display:block;text-align:left;width:100%;padding:11px 12px;box-sizing:border-box;font:inherit;font-size:13px;cursor:pointer}
+.menu-option:hover{background:#eff4fa;color:var(--primary)}
+.period-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.period-bar h2,.recon-heading h2{font-size:19px;letter-spacing:-.3px;margin:0;font-weight:700}
+.period-bar p,.recon-heading p{color:var(--text-muted);margin:5px 0 0;font-size:13px}
+.controls-wrapper{width:auto;border-width:1px}
+.summary{gap:12px;margin-bottom:16px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{padding:18px;border-radius:12px;min-width:0;box-shadow:0 2px 6px #193b6505}
+.card h3{font-size:12px;text-transform:none;font-weight:600}
+.card p{font-size:clamp(17px,2.1vw,27px);letter-spacing:-.7px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.reconciliation{border:1px solid #d5e0ee;border-radius:14px;background:#fff;box-shadow:0 3px 12px #193b6507;margin-bottom:22px;overflow:hidden}
+.recon-top{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:18px 20px}
+.recon-icon{display:grid;place-items:center;width:40px;height:40px;flex:none;background:#e9f0fb;color:#26578c;border-radius:11px}
+.recon-actions{justify-content:flex-end;flex-wrap:wrap}
+.recon-status{font-size:12px;font-weight:700;padding:6px 10px;border-radius:20px;background:#eef2f6;color:#526476;white-space:nowrap}
+.recon-status.ok{background:#e4f6ee;color:#08734f}
+.recon-status.warn{background:#fff1dc;color:#94560b}
+.recon-status.bad{background:#fce8e9;color:#ae2e3c}
+.reconcile-btn{background:var(--primary);color:white;gap:7px;white-space:nowrap}
+.reconcile-btn:hover{background:var(--primary-hover)}
+.reconcile-btn:disabled{opacity:.5;cursor:not-allowed}
+.recon-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--border);padding:17px 20px;gap:0}
+.recon-values>div{display:flex;flex-direction:column;gap:7px;padding:0 20px;border-left:1px solid var(--border);min-width:0}
+.recon-values>div:first-child{border:0;padding-left:0}
+.recon-values>div:last-child{padding-right:0}
+.recon-values span,.recon-preview span{color:var(--text-muted);font-size:12px;font-weight:600}
+.recon-values strong{font-size:clamp(19px,2.3vw,29px);letter-spacing:-.6px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.recon-values small{font-size:11px;color:var(--text-muted);line-height:1.4}
+.recon-ok{color:var(--success)}.recon-bad{color:var(--danger)}
+.recon-note{padding:10px 20px;color:#51647b;font-size:12px;background:#f7f9fc;border-top:1px solid var(--border);line-height:1.5}
+.section-heading{margin:0 0 12px;font-size:15px;letter-spacing:-.1px}
+.form-panel{padding:17px 20px;margin-bottom:22px}
+.form{grid-template-columns:145px 110px 120px minmax(120px,1fr) minmax(100px,1fr) 145px;gap:9px}
+.form input,.form select{min-width:0}
+.table-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.table-heading h2{margin:0}.table-heading span{font-size:12px;color:var(--text-muted)}
+.table-container{margin-bottom:0}
+td,th{padding:13px 18px}
+tr.mov:hover{background:#f9fbfd}
+#modalConciliacion{border:0;border-radius:16px;padding:0;width:min(510px,calc(100% - 28px));max-height:calc(100% - 28px);box-shadow:0 20px 70px #112c5945;color:var(--text-main)}
+#modalConciliacion::backdrop{background:#14263f88;backdrop-filter:blur(3px)}
+.recon-modal{padding:25px;box-sizing:border-box}
+.modal-recon-header{display:flex;justify-content:space-between;align-items:start;gap:10px}
+.modal-recon-header h2{margin:0;font-size:20px;letter-spacing:-.4px}
+.modal-recon-header p{margin:6px 0 0;color:var(--text-muted);font-size:13px}
+.close-dialog{font-size:25px;line-height:1;padding:3px 8px}
+.modal-explain{font-size:13px;line-height:1.6;color:var(--text-muted);margin:18px 0}
+#reconImporte,#reconFecha{font:inherit}
+.recon-preview{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);background:#f6f8fb;padding:14px;border-radius:10px;gap:15px}
+.recon-preview>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.recon-preview strong{font-size:18px;overflow-wrap:anywhere}
+.recon-error{font-size:13px;color:var(--danger);line-height:1.4}
+.modal-recon-footer{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+.secondary-btn{background:white;border-color:var(--border);color:var(--text-main)}
+.text-danger{color:var(--danger);background:transparent;padding:10px 0;margin-right:auto;font-size:12px}
+[hidden]{display:none!important}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #326bbb;outline-offset:2px}
+@media(max-width:1024px){.summary{grid-template-columns:repeat(4,minmax(0,1fr))}.form{grid-template-columns:repeat(3,minmax(0,1fr))}.app{padding:20px 16px}.recon-actions{gap:8px}}
+@media(max-width:768px){.header-app{align-items:flex-start;gap:10px}.brand{gap:9px}.brand-mark{width:35px;height:35px}.brand-mark svg{width:20px;height:20px}h1{font-size:16px}.top-tools{gap:4px}.tool-button{padding:9px}.tool-button span{display:none}.period-bar{align-items:flex-start;flex-direction:column;gap:10px}.controls-wrapper{width:100%}.summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{padding:13px}.card p{font-size:21px}.recon-top{align-items:flex-start;flex-direction:column;padding:15px;gap:12px}.recon-heading h2{font-size:17px}.recon-actions{justify-content:space-between;width:100%}.recon-actions .btn{width:auto;font-size:12px;padding:9px 11px}.recon-values{grid-template-columns:1fr;padding:0 15px}.recon-values>div,.recon-values>div:first-child,.recon-values>div:last-child{border:0;border-top:1px solid var(--border);padding:13px 0;gap:5px}.recon-values>div:first-child{border:0}.recon-values strong{font-size:23px}.recon-note{padding:10px 15px}.form-panel{padding:14px}.form{grid-template-columns:repeat(2,minmax(0,1fr))}#concepto,#comentario,.form button{grid-column:span 2}.form #cantidad{grid-column:span 2}.modal-recon-footer .btn{width:auto}.recon-modal{padding:19px}.tool-popover{min-width:165px}}
+@media(max-width:370px){.app{padding:14px 10px}.tool-button{padding:7px}.brand-mark{display:none}.card p{font-size:19px}.recon-actions .btn{white-space:normal}}
+
+
+/* Resumen de cinco tarjetas y apertura mensual unificada */
+.summary{grid-template-columns:repeat(5,minmax(0,1fr))}
+.summary.historico{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card.saldo-cierre{background:#edf4fd;border-color:#cdddf0}
+.card.saldo-cierre p{color:#2459a9}
+.card.saldo-cierre small{display:block;color:#546a86;font-size:10px;line-height:1.35;margin-top:8px}
+.saldo-inicial .btn-action:disabled{opacity:.42;cursor:not-allowed}
+.fixed-date{display:flex;align-items:center;justify-content:space-between;font-size:13px;border-radius:8px;padding:12px;background:#f1f5fa;margin-bottom:16px}
+.fixed-date span{color:var(--text-muted)}
+.fixed-date strong{font-variant-numeric:tabular-nums;color:#2459a9}
+@media(max-width:1024px){.summary{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:768px){.summary,.summary.historico{grid-template-columns:repeat(2,minmax(0,1fr))}.summary:not(.historico) .saldo-cierre{grid-column:span 2}}
+
+.login-hint{margin:15px 0 0;font-size:12px;line-height:1.55;color:var(--text-muted)}
+#modalInvitado{border:0;border-radius:16px;padding:0;width:min(510px,calc(100% - 28px));max-height:calc(100% - 28px);box-shadow:0 20px 70px #112c5945;color:var(--text-main)}
+#modalInvitado::backdrop{background:#14263f88;backdrop-filter:blur(3px)}
+.invite-status{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f1f5fa;border-radius:8px;padding:12px;margin:18px 0 0;font-size:13px}
+.invite-status span{color:var(--text-muted)}
+.invite-status strong{color:#2459a9}
+#uidInvitado{font:inherit;font-size:14px}
+@media(max-width:768px){.top-tools{flex-wrap:wrap;justify-content:flex-end;flex-shrink:1}.header-app .brand{min-width:0}.header-app .brand h1{overflow-wrap:anywhere}}
 </style>
 </head>
 
@@ -493,13 +594,11 @@ input[type="file"] { display: none; }
 <div id="loginDiv">
   <div class="login-card">
     <h2>Control de Gastos</h2>
-    <input id="loginEmail" type="email" placeholder="Correo electrónico">
-    <input id="loginPassword" type="password" placeholder="Contraseña">
+    <input id="loginEmail" type="email" autocomplete="username" placeholder="Correo electrónico">
+    <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Contraseña">
     <button id="btnLogin" type="button">Iniciar sesión</button>
 
-    <button id="btnGuest" type="button" style="margin-top: 10px; background: var(--text-muted);">
-      Entrar como Invitado (Solo lectura)
-    </button>
+    <p class="login-hint">Acceso para propietario e invitado autorizado mediante correo y contraseña.</p>
 
     <p id="loginError" style="color:var(--danger); font-size:13px; margin-top:16px; display:none; font-weight: 500;"></p>
   </div>
@@ -507,8 +606,32 @@ input[type="file"] { display: none; }
 
 <div class="dashboard-container">
     <div class="app">
-        <div class="header-app">
-            <h1>Control de Gastos e Ingresos <span class="copyright">©JCOS</span></h1>
+        <header class="header-app">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18m-14 5h4m5 0h1"/></svg></div>
+                <div><h1>Control de Gastos e Ingresos</h1><span class="brand-sub">JCOS</span></div>
+            </div>
+            <div class="top-tools">
+                <details class="tool-menu" id="menuDatos">
+                    <summary class="tool-button" title="Importar y exportar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v15m-4-4 4 4 4-4M17 21V6m-4 4 4-4 4 4"/></svg><span>Datos</span></summary>
+                    <div class="tool-popover">
+                        <label class="menu-option btn-import">Importar CSV<input type="file" accept=".csv" onchange="importarCSV(this); cerrarMenus()"></label>
+                        <button class="menu-option" onclick="exportarCSV(); cerrarMenus()">Exportar CSV</button>
+                    </div>
+                </details>
+                <details class="tool-menu" id="menuInformes">
+                    <summary class="tool-button" title="Informes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 16h8m-8-4h5"/></svg><span>Informes</span></summary>
+                    <div class="tool-popover">
+                        <button class="menu-option" onclick="generarPDF(); cerrarMenus()">Informe del mes</button>
+                        <button class="menu-option" onclick="abrirModalInformeAnual(); cerrarMenus()">Informe por periodo</button>
+                    </div>
+                </details>
+                <button class="tool-button" id="btnGestionInvitado" onclick="abrirGestionInvitado()" title="Gestionar invitado" aria-label="Gestionar invitado" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><path d="M19 8v6m-3-3h6"/></svg><span>Invitado</span></button>
+                <button class="tool-button exit-tool" onclick="cerrarSesion()" title="Cerrar sesión" aria-label="Cerrar sesión"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5m5 5H3m11-9h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg><span>Salir</span></button>
+            </div>
+        </header>
+        <div class="period-bar">
+            <div><h2>Resumen mensual</h2><p id="periodCaption"></p></div>
             <div class="controls-wrapper">
                 <button class="btn-nav" onclick="navegarMes(-1)" title="Mes anterior">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
@@ -532,12 +655,12 @@ input[type="file"] { display: none; }
             </div>
         </div>
 
-        <div class="summary">
+        <div class="summary" id="summaryCards">
             <div class="card saldo-inicial">
-                <h3>Saldo cuenta inicio mes:</h3>
+                <h3 id="saldoInicialTitulo">Saldo real · día 1</h3>
                 <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 12px;">
                     <p id="displaySaldoInicial" style="margin: 0; color: var(--text-main);">-</p>
-                    <button onclick="editarSaldoInicial()" class="btn-action edit" style="margin: 0; padding: 4px;" title="Editar saldo día 1">
+                    <button onclick="editarSaldoInicial()" class="btn-action edit" style="margin: 0; padding: 4px;" title="Registrar o editar saldo real del día 1" aria-label="Registrar o editar saldo real del día 1" id="btnEditarApertura">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 20px; height: 20px;">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
                         </svg>
@@ -546,10 +669,30 @@ input[type="file"] { display: none; }
             </div>
             <div class="card ingresos"><h3>Ingresos</h3><p id="ingresos">0 €</p></div>
             <div class="card gastos"><h3>Gastos</h3><p id="gastos">0 €</p></div>
-            <div class="card saldo"><h3>Saldo mes</h3><p id="saldo">0 €</p></div>
+            <div class="card saldo"><h3>Resultado del mes</h3><p id="saldo">0 €</p></div>
+            <div class="card saldo-cierre" id="cardSaldoCierre"><h3>Saldo calculado al cierre</h3><p id="saldoCierre">—</p><small>Incluye los movimientos del mes</small></div>
         </div>
 
+        <section class="reconciliation" id="reconSection" aria-labelledby="reconTitle">
+            <div class="recon-top">
+                <div class="recon-heading">
+                    <span class="recon-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10v7m5-7v7m4-7v7m5-7v7M3 20h18M3 7l9-4 9 4z"/></svg></span>
+                    <div><h2 id="reconTitle">Conciliación del mes anterior</h2><p id="reconCutoff">—</p></div>
+                </div>
+                <div class="recon-actions">
+                    <span id="reconStatus" class="recon-status" role="status">Cargando…</span>
+                </div>
+            </div>
+            <div class="recon-values" id="reconValues">
+                <div><span>Saldo calculado al cierre anterior</span><strong id="reconCalculado">—</strong><small id="reconPrevLabel">Saldo inicial + ingresos − gastos</small></div>
+                <div><span>Saldo real del día 1</span><strong id="reconReal">—</strong><small id="reconActualLabel">Según el extracto bancario</small></div>
+                <div><span>Diferencia (real − calculado)</span><strong id="reconDiferencia">—</strong><small id="reconDifferenceHelp">Pendiente de comprobación</small></div>
+            </div>
+            <div class="recon-note" id="reconNote" aria-live="polite"></div>
+        </section>
+
         <div class="form-panel">
+            <h2 class="section-heading">Nuevo movimiento</h2>
             <div class="form" onkeydown="if(event.key === 'Enter') agregar()">
                 <input type="date" id="fecha">
                 <select id="tipo">
@@ -563,6 +706,7 @@ input[type="file"] { display: none; }
             </div>
         </div>
 
+        <div class="table-heading"><h2 class="section-heading">Movimientos</h2><span id="movementCount"></span></div>
         <div class="table-container">
             <table>
                 <thead>
@@ -578,20 +722,42 @@ input[type="file"] { display: none; }
             </table>
         </div>
 
-        <div class="footer">
-            <div class="actions">
-                <label class="btn btn-import">
-                    IMPORTAR
-                    <input type="file" accept=".csv" onchange="importarCSV(this)">
-                </label>
-                <button class="btn btn-export" onclick="exportarCSV()">EXPORTAR</button>
-                <button class="btn btn-report" onclick="generarPDF()">INFORME MES</button>
-                <button class="btn btn-saldo-anual" onclick="abrirModalInformeAnual()"> INFORMES</button>
-            </div>
-            <button class="btn btn-logout" onclick="cerrarSesion()">SALIR</button>
-        </div>
     </div>
 </div>
+
+<dialog id="modalInvitado" aria-labelledby="modalInvitadoTitulo">
+  <form id="formInvitado" class="recon-modal">
+    <div class="modal-recon-header"><div><h2 id="modalInvitadoTitulo">Gestionar invitado</h2><p>Acceso de solo lectura a tus datos</p></div><button type="button" class="btn-action close-dialog" id="btnCerrarInvitado" onclick="cerrarGestionInvitado()" aria-label="Cerrar">×</button></div>
+    <div class="invite-status"><span>Estado</span><strong id="estadoInvitado" role="status">Comprobando…</strong></div>
+    <p class="modal-explain">Crea la cuenta del invitado en Firebase Authentication (correo y contraseña) y pega su UID. Solo esa cuenta podrá consultar esta aplicación; no dispondrá de una base de datos propia.</p>
+    <div class="modal-form-group"><label for="uidInvitado">UID del invitado</label><input id="uidInvitado" autocomplete="off" spellcheck="false" placeholder="UID de Authentication" maxlength="128" required></div>
+    <p id="errorInvitado" class="recon-error" role="alert" hidden></p>
+    <div class="modal-recon-footer">
+      <button id="btnRevocarInvitado" class="btn text-danger" type="button" onclick="revocarInvitado()" hidden>Retirar acceso</button>
+      <button id="btnCancelarInvitado" class="btn secondary-btn" type="button" onclick="cerrarGestionInvitado()">Cerrar</button>
+      <button id="btnGuardarInvitado" class="btn reconcile-btn" type="submit" disabled>Autorizar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="modalConciliacion" aria-labelledby="modalReconTitle">
+  <form id="formConciliacion" class="recon-modal">
+    <div class="modal-recon-header"><div><h2 id="modalReconTitle">Saldo real del día 1</h2><p id="modalReconPeriodo"></p></div><button type="button" class="btn-action close-dialog" id="btnCerrarRecon" title="Cerrar" aria-label="Cerrar" onclick="cerrarConciliacion()">×</button></div>
+    <p class="modal-explain" id="modalReconExplain">Introduce el saldo contable al inicio del día 1, antes de los movimientos de ese día. Se utilizará como saldo inicial de este mes y cierre real del anterior.</p>
+    <div class="fixed-date"><span>Fecha del saldo</span><strong id="reconFechaFija">—</strong></div>
+    <div class="modal-form-group"><label for="reconImporte">Saldo real del banco (€)</label><input id="reconImporte" type="text" inputmode="decimal" placeholder="Ej. 1.234,56" required autocomplete="off"></div>
+    <div class="recon-preview" id="reconPreview">
+      <div><span>Saldo calculado del mes anterior</span><strong id="previewCalculado">—</strong></div>
+      <div><span>Diferencia (real − calculado)</span><strong id="previewDiferencia">—</strong></div>
+    </div>
+    <p id="reconError" class="recon-error" role="alert" hidden></p>
+    <div class="modal-recon-footer">
+      <button id="btnBorrarRecon" type="button" class="btn text-danger" onclick="borrarConciliacion()" hidden>Eliminar saldo</button>
+      <button id="btnCancelarRecon" type="button" class="btn secondary-btn" onclick="cerrarConciliacion()">Más tarde</button>
+      <button id="btnGuardarRecon" type="submit" class="btn reconcile-btn">Guardar</button>
+    </div>
+  </form>
+</dialog>
 
 <div id="modalEditar">
   <div class="modal-card">
@@ -685,7 +851,7 @@ const db = firebase.database();
 const auth = firebase.auth();
 
 // === CONFIGURACIÓN DE USUARIO Y MODO INVITADO ===
-const MAIN_USER_UID = "lk8nVytz58R4D6St4IL4cWKbg233";
+const MAIN_USER_UID = "0307CBOTigNMIk4hiw5FWYqHARB3";
 
 let currentUserUid = "";
 let targetUid = "";
@@ -695,12 +861,15 @@ let isGuestMode = false;
 let datosCache = [];
 let datosCargados = false;
 let refActual = null;
+let refPermiso = null;
+let versionSesion = 0;
+let accesoConfirmado = false;
+let avisoAcceso = '';
 
 const loginDiv = document.getElementById('loginDiv');
 const loginEmail = document.getElementById('loginEmail');
 const loginPassword = document.getElementById('loginPassword');
 const btnLogin = document.getElementById('btnLogin');
-const btnGuest = document.getElementById('btnGuest');
 const loginError = document.getElementById('loginError');
 const appDiv = document.querySelector('.app');
 
@@ -813,84 +982,115 @@ function descargar(c, n, t) {
 /* =========================================================
    AUTENTICACIÓN
    ========================================================= */
-btnLogin.onclick = async () => {
-  let email = loginEmail.value.trim();
-  const password = loginPassword.value.trim();
-  if (!email || !password) {
-    loginError.style.display = "block";
-    loginError.textContent = 'Debes ingresar email y contraseña.';
-    return;
-  }
-  try {
-    await auth.signInWithEmailAndPassword(email, password);
-    loginError.style.display = "none";
-  } catch (error) {
-    loginError.style.display = "block";
-    loginError.textContent = 'Error: ' + error.code;
-  }
-};
-loginPassword.addEventListener('keydown', e => { if (e.key === 'Enter') btnLogin.click(); });
 
-btnGuest.onclick = async () => {
-  try {
-    await auth.signInAnonymously();
-    loginError.style.display = "none";
-  } catch (error) {
-    loginError.style.display = "block";
-    loginError.textContent = 'Error al entrar como invitado: ' + error.message;
-  }
-};
-
-auth.onAuthStateChanged(user => {
-  // Desconectar listener anterior (evita listeners duplicados)
-  if (refActual) { refActual.off(); refActual = null; }
-  datosCache = [];
-  datosCargados = false;
-
-  if (user) {
-    currentUserUid = user.uid;
-    isGuestMode = user.isAnonymous;
-    targetUid = isGuestMode ? MAIN_USER_UID : user.uid;
-
-    loginDiv.style.display = 'none';
-    appDiv.style.display = 'block';
-
+function esPropietario(){
+    return accesoConfirmado && currentUserUid===MAIN_USER_UID && !isGuestMode;
+}
+function mensajeLogin(texto){
+    loginError.textContent=texto;
+    loginError.style.display=texto?'block':'none';
+}
+function detenerEscuchas(){
+    if(refActual){refActual.off();refActual=null;}
+    if(refPermiso){refPermiso.off();refPermiso=null;}
+}
+function limpiarVistaPrivada(){
+    accesoConfirmado=false;datosCache=[];datosCargados=false;
+    // La antigua copia en localStorage no era una copia restaurable: evita dejar datos de otro usuario.
+    try{localStorage.removeItem('backup_finanzas');}catch(e){}
+    appDiv.style.display='none';
+    loginDiv.style.display='flex';
+    document.getElementById('tabla').innerHTML='';
+    ['displaySaldoInicial','ingresos','gastos','saldo','saldoCierre','reconCalculado','reconReal','reconDiferencia','reconNote','reconCutoff','reconStatus','movementCount','textoModalComentario','toast','previewCalculado','previewDiferencia'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='';});
+    ['editId','editFecha','editTipo','editCantidad','editConcepto','editComentario','concepto','comentario','cantidad','reconImporte','uidInvitado','loginPassword'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+    ['modalConciliacion','modalInvitado'].forEach(id=>{const el=document.getElementById(id);if(el&&el.open)el.close();});
+    ['modalEditar','modalComentario','modalInformeAnual'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});
+    periodoRecon=null;
+    recordatoriosSaldo.clear();
+    invitadoCargado=false;
+    invitadoSesion=null;
+    uidAutorizado='';
+}
+async function denegarAcceso(texto,version){
+    if(version!==versionSesion)return;
+    ++versionSesion;
+    detenerEscuchas();
+    limpiarVistaPrivada();
+    currentUserUid='';targetUid='';isGuestMode=false;
+    avisoAcceso=texto;mensajeLogin(texto);
+    try{await auth.signOut();}catch(e){mensajeLogin(texto+' Cierra el navegador y vuelve a entrar.');}
+}
+function suscribirFinanzas(version){
+    if(version!==versionSesion||!accesoConfirmado||refActual)return;
+    // Ambos roles consultan exactamente la misma ruta del propietario.
+    targetUid=MAIN_USER_UID;
     aplicarModoLectura();
-
-    refActual = db.ref('usuarios/' + targetUid + '/finanzas');
-    refActual.on('value', snapshot => {
-        datosCache = normalizarLista(snapshot.val());
-        datosCargados = true;
-
-        // Copia de seguridad local (solo si hay datos)
-        if (datosCache.length) {
-            try { localStorage.setItem("backup_finanzas", JSON.stringify(datosCache)); } catch (e) {}
+    refActual=db.ref('usuarios/'+MAIN_USER_UID+'/finanzas');
+    refActual.on('value',snapshot=>{
+        if(version!==versionSesion||!accesoConfirmado)return;
+        datosCache=normalizarLista(snapshot.val());
+        datosCargados=true;
+        if(esPropietario()){
+            const copia=datosCache.map(m=>({...m}));
+            if(repararIds(copia))modificar(lista=>{repararIds(lista);return lista;},true);
         }
-
-        // Migración: reparar ids duplicados/ausentes (solo el dueño)
-        if (!isGuestMode) {
-            const copia = datosCache.map(m => ({ ...m }));
-            if (repararIds(copia)) {
-                modificar(lista => { repararIds(lista); return lista; }, true);
-            }
-        }
-
         ensureYear(Number(anioSel.value));
-        datosCache.forEach(m => { if (m && fechaValida(m.fecha)) ensureYear(parseFecha(m.fecha).y); });
+        datosCache.forEach(m=>{if(m&&fechaValida(m.fecha))ensureYear(parseFecha(m.fecha).y);});
+        loginDiv.style.display='none';
+        appDiv.style.display='block';
+        mensajeLogin('');
         cargar();
-    }, err => {
-        alert("No se pudieron leer los datos: " + err.message);
+    },err=>{
+        if(version!==versionSesion)return;
+        denegarAcceso('No hay permiso para consultar los datos. Comprueba las reglas de Firebase y la autorización del invitado.',version);
     });
-  } else {
-    currentUserUid = "";
-    targetUid = "";
-    isGuestMode = false;
-    loginDiv.style.display = 'flex';
-    appDiv.style.display = 'none';
-  }
-});
+}
+btnLogin.onclick=async()=>{
+    const email=loginEmail.value.trim(),password=loginPassword.value;
+    if(!email||!password){mensajeLogin('Introduce el correo y la contraseña.');return;}
+    avisoAcceso='';mensajeLogin('');btnLogin.disabled=true;
+    try{await auth.signInWithEmailAndPassword(email,password);}
+    catch(e){mensajeLogin('No se pudo iniciar sesión. Comprueba las credenciales ('+(e.code||'error de acceso')+').');}
+    finally{btnLogin.disabled=false;}
+};
+loginPassword.addEventListener('keydown',e=>{if(e.key==='Enter')btnLogin.click();});
+loginEmail.addEventListener('keydown',e=>{if(e.key==='Enter')loginPassword.focus();});
+function cambioSesion(user){
+    const version=++versionSesion;
+    detenerEscuchas();
+    limpiarVistaPrivada();
+    currentUserUid='';targetUid='';isGuestMode=false;
+    if(!user){mensajeLogin(avisoAcceso);return;}
+    if(user.isAnonymous){denegarAcceso('El acceso anónimo ya no está disponible. Inicia sesión con un correo autorizado.',version);return;}
+    currentUserUid=user.uid;
+    isGuestMode=user.uid!==MAIN_USER_UID;
+    mensajeLogin('Comprobando permisos…');
+    if(!isGuestMode){
+        accesoConfirmado=true;
+        suscribirFinanzas(version);
+        return;
+    }
+    // El invitado solo puede leer su propia autorización. No se crea una rama financiera para él.
+    refPermiso=db.ref('usuarios/'+MAIN_USER_UID+'/invitados/'+user.uid);
+    refPermiso.on('value',snapshot=>{
+        if(version!==versionSesion)return;
+        if(snapshot.val()!==true){
+            denegarAcceso('Esta cuenta no está autorizada como invitado o su acceso ha sido retirado.',version);
+            return;
+        }
+        if(!accesoConfirmado){
+            accesoConfirmado=true;
+            suscribirFinanzas(version);
+        }
+    },err=>denegarAcceso('No se pudo comprobar la autorización. Revisa las reglas de Firebase.',version));
+}
+async function cerrarSesion(){
+    avisoAcceso='';
+    ++versionSesion;detenerEscuchas();limpiarVistaPrivada();
+    currentUserUid='';targetUid='';isGuestMode=false;mensajeLogin('');
+    try{await auth.signOut();}catch(e){mensajeLogin('No se pudo cerrar la sesión de Firebase. Cierra el navegador.');}
+}
 
-function cerrarSesion() { auth.signOut(); }
 
 /* =========================================================
    GUARDADO SEGURO (transacción: nunca pisa cambios de otros dispositivos)
@@ -898,7 +1098,7 @@ function cerrarSesion() { auth.signOut(); }
    devolverla modificada (o false para cancelar).
    ========================================================= */
 async function modificar(fn, silencioso) {
-    if (!currentUserUid || isGuestMode) {
+    if (!esPropietario()) {
         if (!silencioso) alert("Modo lectura: no tienes permisos para modificar datos.");
         return false;
     }
@@ -906,11 +1106,13 @@ async function modificar(fn, silencioso) {
         if (!silencioso) alert("Los datos aún se están cargando. Inténtalo de nuevo en un momento.");
         return false;
     }
+    const version=versionSesion, cacheDeSesion=datosCache.map(m=>({...m}));
     try {
-        const resultado = await db.ref('usuarios/' + currentUserUid + '/finanzas').transaction(current => {
+        const resultado = await db.ref('usuarios/' + MAIN_USER_UID + '/finanzas').transaction(current => {
+            if(version!==versionSesion||!esPropietario())return;
             // Si Firebase aún no tiene valor local, partimos de la caché (se verifica contra el servidor y reintenta)
             const base = (current === null || current === undefined)
-                ? datosCache.map(m => ({ ...m }))
+                ? cacheDeSesion.map(m => ({ ...m }))
                 : normalizarLista(current);
             const res = fn(base);
             if (res === false) return; // abortar sin cambios
@@ -923,21 +1125,97 @@ async function modificar(fn, silencioso) {
     }
 }
 
-function aplicarModoLectura() {
-    const formPanel = document.querySelector('.form-panel');
-    const btnImport = document.querySelector('.btn-import');
-    const btnEditSaldo = document.querySelector('.saldo-inicial .btn-action');
 
-    if (isGuestMode) {
-        if (formPanel) formPanel.style.display = 'none';
-        if (btnImport) btnImport.style.display = 'none';
-        if (btnEditSaldo) btnEditSaldo.style.display = 'none';
-    } else {
-        if (formPanel) formPanel.style.display = 'block';
-        if (btnImport) btnImport.style.display = 'inline-flex';
-        if (btnEditSaldo) btnEditSaldo.style.display = 'inline-block';
-    }
+function puedeConsultarInformes(){
+    return accesoConfirmado && !!currentUserUid && datosCargados && targetUid===MAIN_USER_UID;
 }
+function aplicarModoLectura(){
+    const propietario=esPropietario();
+    const formPanel=document.querySelector('.form-panel');
+    const btnEditSaldo=document.querySelector('.saldo-inicial .btn-action');
+    if(formPanel)formPanel.style.display=propietario?'block':'none';
+    if(btnEditSaldo)btnEditSaldo.style.display=propietario?'inline-block':'none';
+    ['menuDatos','btnGestionInvitado'].forEach(id=>{document.getElementById(id).hidden=!propietario;});
+    document.getElementById('menuInformes').hidden=!accesoConfirmado;
+}
+
+/* Gestión de una única cuenta invitada; el alta de credenciales se realiza en Authentication. */
+let uidAutorizado='',invitadoCargado=false,invitadoSesion=null,guardandoInvitado=false;
+function refInvitados(){return db.ref('usuarios/'+MAIN_USER_UID+'/invitados');}
+function errorGestionInvitado(texto){
+    const e=document.getElementById('errorInvitado');e.textContent=texto;e.hidden=!texto;
+}
+function bloquearGestionInvitado(ocupado){
+    guardandoInvitado=ocupado;
+    ['btnCerrarInvitado','btnCancelarInvitado','uidInvitado'].forEach(id=>document.getElementById(id).disabled=ocupado);
+    document.getElementById('btnGuardarInvitado').disabled=ocupado||!invitadoCargado;
+    document.getElementById('btnRevocarInvitado').disabled=ocupado||!invitadoCargado;
+}
+function pintarGestionInvitado(mapa){
+    const activos=mapa&&typeof mapa==='object'?Object.keys(mapa).filter(uid=>mapa[uid]===true):[];
+    uidAutorizado=activos.length===1?activos[0]:'';
+    document.getElementById('estadoInvitado').textContent=activos.length===1?'Autorizado':activos.length>1?'Varios accesos: sustituir para dejar uno':'Sin invitado autorizado';
+    document.getElementById('uidInvitado').value=uidAutorizado;
+    document.getElementById('btnRevocarInvitado').hidden=activos.length===0;
+    document.getElementById('btnGuardarInvitado').textContent=activos.length?'Actualizar autorización':'Autorizar';
+    invitadoCargado=true;
+}
+async function abrirGestionInvitado(){
+    if(!esPropietario()||guardandoInvitado)return;
+    const modal=document.getElementById('modalInvitado');
+    if(modal.open)return;
+    invitadoSesion=versionSesion;invitadoCargado=false;uidAutorizado='';
+    errorGestionInvitado('');
+    document.getElementById('estadoInvitado').textContent='Comprobando…';
+    document.getElementById('uidInvitado').value='';
+    document.getElementById('btnRevocarInvitado').hidden=true;
+    modal.showModal();
+    bloquearGestionInvitado(true);
+    const version=versionSesion;
+    try{
+        const snapshot=await refInvitados().once('value');
+        if(version!==versionSesion||!esPropietario()||!modal.open)return;
+        pintarGestionInvitado(snapshot.val());
+    }catch(e){if(version===versionSesion)errorGestionInvitado('No se pudo leer la autorización. Publica primero las reglas de la fase 2.');}
+    finally{bloquearGestionInvitado(false);}
+}
+function cerrarGestionInvitado(){
+    if(guardandoInvitado)return;
+    document.getElementById('modalInvitado').close();invitadoSesion=null;
+}
+function uidInvitadoValido(uid){
+    return typeof uid==='string'&&uid.length>0&&uid.length<=128&&uid!==MAIN_USER_UID&&!/[.#$\[\]\/\s\x00-\x1F\x7F]/.test(uid);
+}
+document.getElementById('formInvitado').addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(!esPropietario()||guardandoInvitado||!invitadoCargado||invitadoSesion!==versionSesion)return;
+    const uid=document.getElementById('uidInvitado').value.trim();
+    if(!uidInvitadoValido(uid)){errorGestionInvitado('Introduce el UID válido de una cuenta distinta de la tuya.');return;}
+    if(uid!==uidAutorizado&&!confirm('¿Autorizar este UID para consultar todos tus movimientos y saldos? Se retirará el acceso al invitado anterior, si lo hubiera.'))return;
+    const version=versionSesion;
+    errorGestionInvitado('');bloquearGestionInvitado(true);
+    try{
+        await refInvitados().set({[uid]:true});
+        if(version!==versionSesion||!esPropietario())return;
+        pintarGestionInvitado({[uid]:true});
+        mostrarAviso('Invitado autorizado en modo solo lectura');
+    }catch(e){if(version===versionSesion)errorGestionInvitado('No se pudo autorizar. Comprueba las reglas de seguridad de Firebase.');}
+    finally{bloquearGestionInvitado(false);}
+});
+async function revocarInvitado(){
+    if(!esPropietario()||guardandoInvitado||!invitadoCargado||invitadoSesion!==versionSesion)return;
+    if(!confirm('¿Retirar el acceso al invitado? Tus movimientos y saldos no se modificarán.'))return;
+    const version=versionSesion;
+    bloquearGestionInvitado(true);errorGestionInvitado('');
+    try{
+        await refInvitados().remove();
+        if(version!==versionSesion||!esPropietario())return;
+        pintarGestionInvitado(null);
+        mostrarAviso('Acceso del invitado retirado');
+    }catch(e){if(version===versionSesion)errorGestionInvitado('No se pudo retirar el acceso.');}
+    finally{bloquearGestionInvitado(false);}
+}
+document.getElementById('modalInvitado').addEventListener('cancel',e=>{if(guardandoInvitado)e.preventDefault();else invitadoSesion=null;});
 
 /* =========================================================
    SELECTORES DE MES / AÑO
@@ -1147,8 +1425,9 @@ async function editarSaldoInicial() {
 
     const mes = Number(mesSel.value);
     const anio = Number(anioSel.value);
+    if(anio>=2027){abrirSaldoMensual(mes,anio);return;}
     const actual = datosCache.find(m => m.tipo === 'saldo_inicial' && Number(m.mes) === mes && Number(m.anio) === anio);
-    const defaultVal = actual ? String(actual.cantidad) : "";
+    const defaultVal = actual ? formatearNumero(actual.cantidad) : "";
 
     let val = prompt("Introduce el saldo en cuenta para el día 1 del mes seleccionado (deja en blanco para borrar):", defaultVal);
     if (val === null) return;
@@ -1156,8 +1435,9 @@ async function editarSaldoInicial() {
     const borrar = val.trim() === "";
     let numero = NaN;
     if (!borrar) {
-        numero = parseNumero(val);
-        if (isNaN(numero)) { alert("Por favor, introduce un número válido."); return; }
+        const cents = importeRecon(val);
+        if (cents === null) { alert("Introduce un saldo válido, con un máximo de dos decimales (ej. 1.234,56)."); return; }
+        numero = cents / 100;
     }
 
     await modificar(lista => {
@@ -1198,7 +1478,7 @@ function rellenarModal(registro, fecha, modo) {
 function abrirModalEditar(id) {
     if (isGuestMode) return;
     const registro = buscarPorId(id);
-    if (!registro) { alert("No se encontró el registro."); return; }
+    if (!esMovimiento(registro)) { alert("No se encontró el movimiento."); return; }
     rellenarModal(registro, registro.fecha || '', 'editar');
 }
 
@@ -1206,7 +1486,7 @@ function abrirModalEditar(id) {
 function abrirModalReutilizar(id) {
     if (isGuestMode) return;
     const registro = buscarPorId(id);
-    if (!registro) { alert("No se encontró el registro."); return; }
+    if (!esMovimiento(registro)) { alert("No se encontró el movimiento."); return; }
     rellenarModal(registro, fechaMesSiguiente(registro.fecha), 'reutilizar');
 }
 
@@ -1280,6 +1560,217 @@ function cerrarModalComentario() {
     modalComentario.style.display = "none";
 }
 
+
+/* Conciliación: una comprobación por mes; nunca se contabiliza como movimiento. */
+const $ = id => document.getElementById(id);
+function cerrarMenus(){document.querySelectorAll('.tool-menu[open]').forEach(x=>x.open=false);}
+document.querySelectorAll('.tool-menu').forEach(menu=>menu.addEventListener('toggle',()=>{
+    if(menu.open) document.querySelectorAll('.tool-menu[open]').forEach(otro=>{if(otro!==menu) otro.open=false;});
+}));
+document.addEventListener('click',e=>{if(!e.target.closest('.tool-menu')) cerrarMenus();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape') cerrarMenus();});
+function fechaLocalISO(d=new Date()){
+    return [String(d.getFullYear()).padStart(4,'0'),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+}
+function limitesMes(mes,anio){
+    const pref=String(anio).padStart(4,'0')+'-'+String(mes+1).padStart(2,'0')+'-';
+    const inicio=pref+'01', fin=pref+String(new Date(anio,mes+1,0).getDate()).padStart(2,'0');
+    const hoy=fechaLocalISO();
+    return {inicio,fin,max:fin<hoy?fin:hoy,futuro:inicio>hoy};
+}
+function centimos(n) {
+    if(n===null || n===undefined || n==='') return null;
+    const value=Number(n);
+    const c=Math.sign(value)*Math.round((Math.abs(value)+Number.EPSILON)*100);
+    return Number.isSafeInteger(c)?c:null;
+}
+function importeRecon(texto){
+    const t=String(texto).trim().replace(/\u2212/g,'-');
+    // Admite formato español y punto decimal de hasta dos cifras; no acepta sufijos.
+    let normal;
+    if(/^[+-]?\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?$/.test(t)) normal=t.replace(/\./g,'').replace(',','.');
+    else if(/^[+-]?\d+(?:[,.]\d{1,2})?$/.test(t)) normal=t.replace(',','.');
+    else return null;
+    return centimos(Number(normal));
+}
+function registroMes(lista,tipo,mes,anio){
+    return lista.find(m=>m.tipo===tipo && Number(m.mes)===mes && Number(m.anio)===anio);
+}
+function esFechaCalendario(f){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(f)) return false;
+    const d=parseFecha(f), x=new Date(d.y,d.m,d.d);
+    return x.getFullYear()===d.y && x.getMonth()===d.m && x.getDate()===d.d;
+}
+function fechaReconValida(f,mes,anio){
+    const l=limitesMes(mes,anio);
+    return esFechaCalendario(f)&&!l.futuro&&f>=l.inicio&&f<=l.max;
+}
+
+const INICIO_CONCILIACION=2027;
+function periodoAnterior(mes,anio){return mes===0?{mes:11,anio:anio-1}:{mes:mes-1,anio};}
+function periodoTexto(mes,anio){return meses[mes]+' de '+anio;}
+function esInicio2027(mes,anio){return mes===0&&anio===INICIO_CONCILIACION;}
+function aperturaMes(lista,mes,anio){
+    const r=registroMes(lista,'saldo_inicial',mes,anio);
+    return r?centimos(r.cantidad):null;
+}
+function calcularCierreMes(lista,mes,anio){
+    const inicial=aperturaMes(lista,mes,anio);
+    let ingresos=0,gastos=0,invalido=false;
+    for(const m of lista){
+        if(!esDelMes(m,mes,anio))continue;
+        const c=centimos(m.cantidad);
+        if(c===null||!esFechaCalendario(m.fecha)){invalido=true;continue;}
+        if(m.tipo==='ingreso')ingresos+=c;else gastos+=c;
+    }
+    const suma=inicial===null?null:inicial+ingresos-gastos;
+    const calculado=!invalido&&Number.isSafeInteger(suma)?suma:null;
+    return {inicial,ingresos,gastos,calculado,invalido};
+}
+function calcularConciliacionMensual(lista,mes,anio,realOverride){
+    const real=realOverride===undefined?aperturaMes(lista,mes,anio):realOverride;
+    const anterior=periodoAnterior(mes,anio);
+    if(anio<INICIO_CONCILIACION||esInicio2027(mes,anio))return {real,calculado:null,diferencia:null,inicialAnterior:null,invalido:false,anterior};
+    const c=calcularCierreMes(lista,anterior.mes,anterior.anio);
+    const diff=c.calculado===null||real===null?null:real-c.calculado;
+    return {real,calculado:c.calculado,diferencia:Number.isSafeInteger(diff)?diff:null,inicialAnterior:c.inicial,invalido:c.invalido,anterior};
+}
+function mostrarCentimos(c,conSigno=false){
+    return c===null?'—':(conSigno&&c>0?'+':'')+formatearNumero(c/100)+' €';
+}
+function escribirDiferencia(el,c){
+    el.textContent=mostrarCentimos(c,true);
+    el.classList.toggle('recon-ok',c===0);
+    el.classList.toggle('recon-bad',c!==null&&c!==0);
+}
+function pintarConciliacion(){
+    const mes=Number(mesSel.value),anio=Number(anioSel.value),l=limitesMes(mes,anio);
+    const historico=anio<INICIO_CONCILIACION;
+    $('summaryCards').classList.toggle('historico',historico);
+    $('reconSection').hidden=historico;
+    $('cardSaldoCierre').hidden=historico;
+    $('saldoInicialTitulo').textContent=historico?'Saldo inicial de cuenta':'Saldo real · día 1';
+    $('periodCaption').textContent=periodoTexto(mes,anio)+(isGuestMode?' · Solo lectura':'');
+    $('btnEditarApertura').disabled=!datosCargados||(!historico&&l.futuro);
+    if(historico)return;
+    const cierre=datosCargados?calcularCierreMes(datosCache,mes,anio):{calculado:null};
+    $('saldoCierre').textContent=mostrarCentimos(cierre.calculado);
+    const c=datosCargados?calcularConciliacionMensual(datosCache,mes,anio):{real:null,calculado:null,diferencia:null,inicialAnterior:null,anterior:periodoAnterior(mes,anio)};
+    const status=$('reconStatus');
+    status.className='recon-status';
+    const base=esInicio2027(mes,anio);
+    $('reconTitle').textContent=base?'Inicio de la conciliación':'Conciliación del mes anterior';
+    $('reconCutoff').textContent=base?'Punto de partida · 01/01/2027':periodoTexto(c.anterior.mes,c.anterior.anio)+' · comprobación a '+formatearFechaISOaDMY(l.inicio);
+    $('reconValues').hidden=base;
+    $('reconCalculado').textContent=mostrarCentimos(c.calculado);
+    $('reconReal').textContent=mostrarCentimos(c.real);
+    escribirDiferencia($('reconDiferencia'),c.diferencia);
+    $('reconPrevLabel').textContent='Cierre de '+periodoTexto(c.anterior.mes,c.anterior.anio);
+    $('reconActualLabel').textContent='Apertura del '+formatearFechaISOaDMY(l.inicio);
+    $('reconDifferenceHelp').textContent=c.diferencia===null?'Pendiente de comprobación':c.diferencia===0?'Sin descuadre':c.diferencia>0?'Saldo real superior':'Saldo real inferior';
+    let mensaje='';
+    if(!datosCargados){status.textContent='Cargando…';mensaje='Esperando datos de Firebase.';}
+    else if(l.futuro){status.textContent='Mes futuro';mensaje='Podrás introducir el saldo real a partir del día 1 del mes.';}
+    else if(base){
+        if(c.real===null){status.textContent='Saldo inicial pendiente';status.classList.add('warn');mensaje='Registra el saldo real del 1 de enero de 2027. No se compararán los datos anteriores a esta fecha.';}
+        else{status.textContent='Punto de partida establecido';status.classList.add('ok');mensaje='Este saldo inicia la conciliación. Al registrar el saldo del 1 de febrero se comprobará automáticamente enero.';}
+    }
+    else if(c.real===null){status.textContent='Saldo del día 1 pendiente';status.classList.add('warn');mensaje='Introduce el saldo real del día 1 desde la tarjeta principal. Se utiliza para comprobar el cierre del mes anterior.';}
+    else if(c.inicialAnterior===null){status.textContent='Sin saldo anterior';status.classList.add('warn');mensaje='Falta el saldo del día 1 de '+periodoTexto(c.anterior.mes,c.anterior.anio)+'. No se puede calcular el descuadre de ese mes.';}
+    else if(c.calculado===null||c.diferencia===null){status.textContent='Revisar datos';status.classList.add('warn');mensaje='Los importes o fechas del mes anterior impiden calcular la conciliación.';}
+    else if(c.diferencia===0){status.textContent='Conciliado';status.classList.add('ok');mensaje='El cierre del mes anterior coincide con el saldo real del día 1. Si modificas movimientos de ese mes, el resultado se recalculará.';}
+    else{status.textContent='Descuadre';status.classList.add('bad');mensaje='El cierre del mes anterior difiere del saldo real. Revisa sus movimientos; la diferencia no se traslada al nuevo mes ni genera apuntes artificiales.';}
+    $('reconNote').textContent=mensaje;
+    if($('modalConciliacion').open)actualizarPreviewRecon();
+    pedirSaldoMensualSiFalta();
+}
+let periodoRecon=null,guardandoRecon=false;
+const recordatoriosSaldo=new Set();
+function pedirSaldoMensualSiFalta(){
+    if(!datosCargados||isGuestMode||!currentUserUid||guardandoRecon||$('modalConciliacion').open)return;
+    const ahora=new Date(),mes=ahora.getMonth(),anio=ahora.getFullYear();
+    if(anio<INICIO_CONCILIACION||Number(mesSel.value)!==mes||Number(anioSel.value)!==anio)return;
+    if(aperturaMes(datosCache,mes,anio)!==null)return;
+    const k=currentUserUid+'|'+anio+'|'+mes;
+    if(recordatoriosSaldo.has(k))return;
+    if($('modalEditar').style.display==='flex'||$('modalComentario').style.display==='flex'||$('modalInformeAnual').style.display==='flex')return;
+    recordatoriosSaldo.add(k);
+    abrirSaldoMensual(mes,anio,true);
+}
+function abrirSaldoMensual(mes,anio,automatico=false){
+    if(isGuestMode||!currentUserUid||!datosCargados||guardandoRecon||$('modalConciliacion').open)return;
+    const l=limitesMes(mes,anio);
+    if(anio<INICIO_CONCILIACION)return;
+    if(l.futuro){alert('El saldo real solo se puede registrar a partir del día 1.');return;}
+    const r=registroMes(datosCache,'saldo_inicial',mes,anio),base=esInicio2027(mes,anio);
+    periodoRecon={mes,anio,uid:currentUserUid,automatico,visto:r?centimos(r.cantidad):null};
+    $('modalReconPeriodo').textContent=periodoTexto(mes,anio);
+    $('modalReconTitle').textContent=automatico?'Nuevo mes: registra el saldo real':'Saldo real del día 1';
+    $('reconFechaFija').textContent=formatearFechaISOaDMY(l.inicio);
+    $('modalReconExplain').textContent=base?'Introduce el saldo real al inicio del 1 de enero de 2027, antes de los movimientos del día. Será el punto de partida; no se comparará con 2026.':'Introduce el saldo real al inicio del día 1, antes de sus movimientos. Se utiliza como saldo inicial de este mes y sirve para comprobar el cierre del anterior.';
+    $('reconImporte').value=r&&centimos(r.cantidad)!==null?formatearNumero(centimos(r.cantidad)/100):'';
+    $('reconPreview').hidden=base;
+    $('btnBorrarRecon').hidden=!r;
+    $('btnCancelarRecon').textContent=automatico?'Más tarde':'Cancelar';
+    $('reconError').hidden=true;
+    $('modalConciliacion').showModal();actualizarPreviewRecon();
+}
+function cerrarConciliacion(){
+    if(guardandoRecon)return;
+    $('modalConciliacion').close();periodoRecon=null;
+}
+function actualizarPreviewRecon(){
+    if(!periodoRecon)return;
+    const {mes,anio}=periodoRecon;
+    const c=calcularConciliacionMensual(datosCache,mes,anio,importeRecon($('reconImporte').value));
+    $('previewCalculado').textContent=mostrarCentimos(c.calculado);
+    escribirDiferencia($('previewDiferencia'),c.diferencia);
+}
+$('reconImporte').addEventListener('input',actualizarPreviewRecon);
+$('modalConciliacion').addEventListener('cancel',e=>{if(guardandoRecon)e.preventDefault();else periodoRecon=null;});
+function errorRecon(texto){$('reconError').textContent=texto;$('reconError').hidden=false;}
+function bloquearRecon(b){
+    guardandoRecon=b;
+    ['btnGuardarRecon','btnCancelarRecon','btnCerrarRecon','btnBorrarRecon','reconImporte'].forEach(id=>$(id).disabled=b);
+}
+function actualizarSaldoMensual(lista,mes,anio,cantidad,registroId){
+    const existente=registroMes(lista,'saldo_inicial',mes,anio);
+    const resto=lista.filter(m=>!(m.tipo==='saldo_inicial'&&Number(m.mes)===mes&&Number(m.anio)===anio));
+    if(cantidad!==null)resto.push({...existente,id:existente&&existente.id?existente.id:registroId,tipo:'saldo_inicial',mes,anio,fecha:limitesMes(mes,anio).inicio,cantidad:cantidad/100});
+    return resto;
+}
+$('formConciliacion').addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(guardandoRecon||!periodoRecon||isGuestMode||periodoRecon.uid!==currentUserUid||!datosCargados)return;
+    const {mes,anio}=periodoRecon, real=importeRecon($('reconImporte').value);
+    if(anio<INICIO_CONCILIACION||limitesMes(mes,anio).futuro){errorRecon('El mes aún no ha comenzado.');return;}
+    if(real===null){errorRecon('Introduce un saldo válido con un máximo de dos decimales (ej. 1.234,56 o −150,00).');return;}
+    const visto=periodoRecon.visto, id=nuevoId();
+    $('reconError').hidden=true;bloquearRecon(true);
+    try{
+        const ok=await modificar(lista=>{
+            // No sobrescribir una apertura que otro dispositivo haya guardado durante la edición.
+            if(aperturaMes(lista,mes,anio)!==visto)return false;
+            return actualizarSaldoMensual(lista,mes,anio,real,id);
+        });
+        if(ok){$('modalConciliacion').close();periodoRecon=null;mostrarAviso('Saldo real del día 1 guardado');}
+        else errorRecon('No se pudo guardar. Puede que el saldo se haya modificado desde otro dispositivo. Cierra y vuelve a abrir la ventana.');
+    }finally{bloquearRecon(false);}
+});
+async function borrarConciliacion(){
+    if(guardandoRecon||!periodoRecon||isGuestMode||periodoRecon.uid!==currentUserUid||!datosCargados)return;
+    if(!confirm('¿Eliminar el saldo del día 1? El cierre calculado de este mes y las conciliaciones afectadas quedarán pendientes. Los movimientos se conservarán.'))return;
+    const {mes,anio,visto}=periodoRecon;
+    bloquearRecon(true);
+    try{
+        const ok=await modificar(lista=>aperturaMes(lista,mes,anio)===visto?actualizarSaldoMensual(lista,mes,anio,null,nuevoId()):false);
+        if(ok){$('modalConciliacion').close();periodoRecon=null;mostrarAviso('Saldo real eliminado');}
+        else errorRecon('No se pudo eliminar el saldo. Cierra y vuelve a abrir la ventana.');
+    }finally{bloquearRecon(false);}
+}
+// Si se regresa a la aplicación tras el cambio de mes, preguntar si está mostrado el mes actual.
+window.addEventListener('focus',()=>{if(datosCargados)pedirSaldoMensualSiFalta();});
+
 /* =========================================================
    PINTAR TABLA Y RESUMEN
    ========================================================= */
@@ -1293,7 +1784,7 @@ function cargar() {
 
     const saldoInicialRecord = listaCompleta.find(m => m.tipo === 'saldo_inicial' && Number(m.mes) === mes && Number(m.anio) === anio);
     document.getElementById('displaySaldoInicial').textContent =
-        saldoInicialRecord ? formatearNumero(saldoInicialRecord.cantidad) + " €" : "-";
+        datosCargados&&saldoInicialRecord ? mostrarCentimos(centimos(saldoInicialRecord.cantidad)) : "—";
 
     const lista = listaCompleta.filter(m => esDelMes(m, mes, anio)).sort(ordenarMovimientos);
 
@@ -1302,7 +1793,7 @@ function cargar() {
         tr.className = "mov";
         const idAttr = esc(String(m.id));
 
-        const accionesHTML = isGuestMode ? '' : `
+        const accionesHTML = !esPropietario() ? '' : `
             <button class="btn-action reuse" onclick="abrirModalReutilizar('${idAttr}')" title="Reutilizar apunte (mes siguiente)">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" />
@@ -1334,7 +1825,8 @@ function cargar() {
         `;
 
         tablaBody.appendChild(tr);
-        if (m.tipo == "ingreso") i += Number(m.cantidad); else g += Number(m.cantidad);
+        const cents=centimos(m.cantidad);
+        if (m.tipo == "ingreso") i += cents===null?0:cents; else g += cents===null?0:cents;
     });
 
     if (!lista.length) {
@@ -1343,19 +1835,22 @@ function cargar() {
         tablaBody.appendChild(tr);
     }
 
-    document.getElementById('ingresos').textContent = formatearNumero(i) + " €";
-    document.getElementById('gastos').textContent = formatearNumero(g) + " €";
+    document.getElementById('ingresos').textContent = formatearNumero(i/100) + " €";
+    document.getElementById('gastos').textContent = formatearNumero(g/100) + " €";
 
     const balance = i - g;
     const saldoCard = document.getElementById('saldo');
-    saldoCard.textContent = formatearNumero(balance) + " €";
+    saldoCard.textContent = formatearNumero(balance/100) + " €";
     saldoCard.style.color = balance >= 0 ? "var(--success)" : "var(--danger)";
+    $('movementCount').textContent=datosCargados?lista.length+(lista.length===1?' movimiento':' movimientos'):'Cargando…';
+    pintarConciliacion();
 }
 
 /* === MODAL DE INFORME ANUAL / PERIODO === */
 const modalInformeAnual = document.getElementById("modalInformeAnual");
 
 function abrirModalInformeAnual() {
+    if(!puedeConsultarInformes())return;
     const selectInicial = document.getElementById('mesInicial');
     const selectFinal = document.getElementById('mesFinal');
 
@@ -1388,6 +1883,8 @@ function generarCSV(datos) {
     datos.forEach(m => {
         if (m.tipo === 'saldo_inicial') {
             csv += `${m.fecha};Saldo Inicial;${m.cantidad};;Saldo inicial mes;saldo_inicial;${m.mes};${m.anio}\n`;
+        } else if(m.tipo === 'conciliacion') {
+            csv += `${m.fecha};Saldo real;${m.cantidad};;Conciliación bancaria;conciliacion;${m.mes};${m.anio}\n`;
         } else {
             csv += `${m.fecha || ''};${limpiarCampoCSV(m.concepto)};${m.tipo == "ingreso" ? m.cantidad : ""};${m.tipo == "gasto" ? m.cantidad : ""};${limpiarCampoCSV(m.comentario)};${m.tipo || ''};;\n`;
         }
@@ -1396,6 +1893,7 @@ function generarCSV(datos) {
 }
 
 function exportarCSV() {
+    if(!esPropietario()||!datosCargados)return;
     descargar("\uFEFF" + generarCSV(leerDatos()), "finanzas.csv", "text/csv;charset=utf-8");
 }
 
@@ -1404,7 +1902,7 @@ function claveMovimiento(m) {
 }
 
 function importarCSV(input) {
-    if (isGuestMode) {
+    if (!esPropietario()) {
         alert("Modo lectura: No tienes permisos para importar archivos.");
         input.value = '';
         return;
@@ -1416,8 +1914,10 @@ function importarCSV(input) {
     }
     if (!input.files.length) return;
 
+    const versionImportacion=versionSesion;
     const r = new FileReader();
     r.onload = async e => {
+        if(versionImportacion!==versionSesion||!esPropietario())return;
         let texto = String(e.target.result || '').replace(/^\uFEFF/, '');
         const lineas = texto.split(/\r?\n/).slice(1);
         const nuevas = [];
@@ -1435,7 +1935,12 @@ function importarCSV(input) {
             const mesCol = (p[6] || '').trim();
             const anioCol = (p[7] || '').trim();
 
-            if (tipoCol === 'saldo_inicial' || (c === 'Saldo Inicial' && mesCol !== '')) {
+            if (tipoCol === 'conciliacion') {
+                const fpart=parseFecha(f), cant=importeRecon(p[2]||'');
+                // CSV generado por esta app usa punto decimal y mes indexado desde cero.
+                if(cant===null||!fechaReconValida(f,fpart.m,fpart.y)||mesCol!==String(fpart.m)||anioCol!==String(fpart.y)){invalidas++;return;}
+                nuevas.push({id:nuevoId(),tipo:'conciliacion',fecha:f,mes:fpart.m,anio:fpart.y,cantidad:cant/100});
+            } else if (tipoCol === 'saldo_inicial' || (c === 'Saldo Inicial' && mesCol !== '')) {
                 let mesVal = (mesCol !== '' && !isNaN(mesCol)) ? parseInt(mesCol, 10) : (fechaValida(f) ? parseFecha(f).m : NaN);
                 let anioVal = (anioCol !== '' && !isNaN(anioCol)) ? parseInt(anioCol, 10) : (fechaValida(f) ? parseFecha(f).y : NaN);
                 let cant = !isNaN(i) ? i : g;
@@ -1477,17 +1982,17 @@ function importarCSV(input) {
         // Calcular qué es realmente nuevo (sin duplicar lo que ya existe)
         const conteo = new Map();
         datosCache.forEach(m => {
-            if (m.tipo === 'saldo_inicial') return;
+            if (m.tipo === 'saldo_inicial'||m.tipo==='conciliacion') return;
             const k = claveMovimiento(m);
             conteo.set(k, (conteo.get(k) || 0) + 1);
         });
-        const saldosExistentes = new Set(datosCache.filter(m => m.tipo === 'saldo_inicial').map(m => `${Number(m.anio)}-${Number(m.mes)}`));
+        const saldosExistentes = new Set(datosCache.filter(m => m.tipo === 'saldo_inicial'||m.tipo==='conciliacion').map(m => `${m.tipo}-${Number(m.anio)}-${Number(m.mes)}`));
 
         const aAnadir = [];
         let duplicados = 0;
         nuevas.forEach(m => {
-            if (m.tipo === 'saldo_inicial') {
-                const k = `${Number(m.anio)}-${Number(m.mes)}`;
+            if (m.tipo === 'saldo_inicial'||m.tipo==='conciliacion') {
+                const k = `${m.tipo}-${Number(m.anio)}-${Number(m.mes)}`;
                 if (saldosExistentes.has(k)) { duplicados++; return; }
                 saldosExistentes.add(k);
                 aAnadir.push(m);
@@ -1520,6 +2025,7 @@ function importarCSV(input) {
         const ok = await modificar(lista => {
             const claves = new Set(lista.map(m => String(m.id)));
             aAnadir.forEach(m => {
+                if((m.tipo==='conciliacion'||m.tipo==='saldo_inicial') && registroMes(lista,m.tipo,Number(m.mes),Number(m.anio))) return;
                 while (claves.has(String(m.id))) m.id = nuevoId();
                 claves.add(String(m.id));
                 lista.push(m);
@@ -1536,6 +2042,7 @@ function importarCSV(input) {
    PDF
    ========================================================= */
 function generarPDF() {
+    if(!puedeConsultarInformes())return;
     const { jsPDF } = window.jspdf;
     const pdf = new jsPDF("p", "mm", "a4");
     let y = 20;
@@ -1555,7 +2062,7 @@ function generarPDF() {
     pdf.text(`Saldo cuenta inicio mes: ${saldoInicialTexto}`, 20, y); y += 6;
     pdf.text(`Total ingresos: ${document.getElementById('ingresos').textContent}`, 20, y); y += 6;
     pdf.text(`Total gastos: ${document.getElementById('gastos').textContent}`, 20, y); y += 6;
-    pdf.text(`Saldo mes: ${document.getElementById('saldo').textContent}`, 20, y); y += 12;
+    pdf.text(`Resultado del mes: ${document.getElementById('saldo').textContent}`, 20, y); y += 12;
 
     const cabecera = () => {
         pdf.setFont("helvetica", "bold");
@@ -1590,6 +2097,7 @@ function generarPDF() {
 }
 
 function generarPDFAnual() {
+    if(!puedeConsultarInformes())return;
     const { jsPDF } = window.jspdf;
     const mesIni = parseInt(document.getElementById('mesInicial').value);
     const mesFin = parseInt(document.getElementById('mesFinal').value);
@@ -1617,8 +2125,11 @@ function generarPDFAnual() {
         } else if (esMovimiento(m)) {
             const f = parseFecha(m.fecha);
             if (f.y === anio && f.m >= mesIni && f.m <= mesFin) {
-                if (m.tipo === "ingreso") mesesData[f.m].ingresos += Number(m.cantidad);
-                else mesesData[f.m].gastos += Number(m.cantidad);
+                const c=centimos(m.cantidad);
+                if(c!==null){
+                    if (m.tipo === "ingreso") mesesData[f.m].ingresos += c;
+                    else mesesData[f.m].gastos += c;
+                }
             }
         }
     });
@@ -1643,7 +2154,7 @@ function generarPDFAnual() {
         pdf.text("Saldo Día 1", 65, y, { align: "right" });
         pdf.text("Ingresos", 105, y, { align: "right" });
         pdf.text("Gastos", 145, y, { align: "right" });
-        pdf.text("Saldo mes", 195, y, { align: "right" });
+        pdf.text("Resultado mes", 195, y, { align: "right" });
         y += 4;
         pdf.line(15, y, 195, y);
         y += 7;
@@ -1672,9 +2183,9 @@ function generarPDFAnual() {
 
         pdf.text(meses[i], 15, y);
         pdf.text(strSaldoIni, 65, y, { align: "right" });
-        pdf.text(formatearNumero(ing) + " €", 105, y, { align: "right" });
-        pdf.text(formatearNumero(gas) + " €", 145, y, { align: "right" });
-        pdf.text(formatearNumero(ing - gas) + " €", 195, y, { align: "right" });
+        pdf.text(formatearNumero(ing/100) + " €", 105, y, { align: "right" });
+        pdf.text(formatearNumero(gas/100) + " €", 145, y, { align: "right" });
+        pdf.text(formatearNumero((ing - gas)/100) + " €", 195, y, { align: "right" });
         y += 7;
     }
 
@@ -1686,9 +2197,9 @@ function generarPDFAnual() {
     pdf.setFont("helvetica", "bold");
     pdf.text("TOTAL PERIODO", 15, y);
     pdf.text("-", 65, y, { align: "right" });
-    pdf.text(formatearNumero(totalIngresos) + " €", 105, y, { align: "right" });
-    pdf.text(formatearNumero(totalGastos) + " €", 145, y, { align: "right" });
-    pdf.text(formatearNumero(totalIngresos - totalGastos) + " €", 195, y, { align: "right" });
+    pdf.text(formatearNumero(totalIngresos/100) + " €", 105, y, { align: "right" });
+    pdf.text(formatearNumero(totalGastos/100) + " €", 145, y, { align: "right" });
+    pdf.text(formatearNumero((totalIngresos - totalGastos)/100) + " €", 195, y, { align: "right" });
 
     cerrarModalInformeAnual();
 
@@ -1714,6 +2225,8 @@ window.generarPDFAnual = generarPDFAnual; window.editarSaldoInicial = editarSald
 window.abrirModalComentario = abrirModalComentario; window.cerrarModalComentario = cerrarModalComentario;
 window.abrirModalInformeAnual = abrirModalInformeAnual;
 window.cerrarModalInformeAnual = cerrarModalInformeAnual;
+
+auth.onAuthStateChanged(cambioSesion);
 </script>
 </body>
 </html>
